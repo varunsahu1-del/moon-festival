@@ -137,3 +137,4 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 | 2026-12-02 | Dashboard: TEAM tag for MF-0197 (Shikha Bharti); new admin action mark-team sets a paid booking to Rs 0 as a team bed (eighth exception to rule 1) | server/views/dashboard.html, server/routes/admin.js, CLAUDE.md | fdd6b3c | Yes |
 | 2026-12-02 | Ourem Palace double sharing closed to new bookings (last bed OW-D02 is facilitator Kunwar's, who has no booking) | server/inventory.js | f961a9c | Yes |
 | 2026-12-02 | Teraria closed to new bookings, all three room types (last room, property room 1, is facilitator Aditya +2, who has no booking) | server/inventory.js | 881d068 | Yes |
+| 2026-12-02 | Bhakti Kutir triple sharing closed to new bookings (last bed is facilitator Sadashiv's); La La Land Chalets and Cottages closed on the server (already hidden on the site) | server/inventory.js | 0cb5400 | Yes |
