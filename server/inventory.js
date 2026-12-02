@@ -324,7 +324,11 @@ function genderFreeBeds(db, venue, room_type, labels, room_size, gender) {
 
 // Room types closed to new bookings even though the count shows a free bed.
 // Ourem Palace double sharing: the last bed (OW-D02) is taken by facilitator Kunwar, who has no booking.
-const CLOSED_ROOM_TYPES = new Set(['Ourem Palace::Double Sharing']);
+// Teraria: the last room (property room 1) is taken by facilitator Aditya +2, who has no booking.
+const CLOSED_ROOM_TYPES = new Set([
+  'Ourem Palace::Double Sharing',
+  'Teraria::Double Sharing', 'Teraria::Triple Sharing', 'Teraria::Private Room',
+]);
 
 function checkAvailability(db, venue, room_type, guestCount, guests = []) {
   const config = INVENTORY.find(i => i.venue === venue && i.room_type === room_type);
