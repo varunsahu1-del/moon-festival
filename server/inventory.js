@@ -38,8 +38,8 @@ const INVENTORY = [
   { venue: 'La Rocha · Sea View',       room_type: 'Private Room',   unit: 'rooms', capacity: 2, rooms: 2, room_size: 1, gender_rule: 'any',         label: '2 rooms' },
   { venue: 'La Rocha · Upper Sea View', room_type: 'Double Sharing', unit: 'beds',  capacity: 2, rooms: 1, room_size: 2, gender_rule: 'same_gender', label: '1 room × 2 beds' },
   { venue: 'La Rocha · Upper Sea View', room_type: 'Private Room',   unit: 'rooms', capacity: 2, rooms: 2, room_size: 1, gender_rule: 'any',         label: '2 rooms' },
-  { venue: 'La Rocha · Deluxe',         room_type: 'Double Sharing', unit: 'beds',  capacity: 4, rooms: 2, room_size: 2, gender_rule: 'same_gender', label: '2 rooms × 2 beds' },
-  { venue: 'La Rocha · Deluxe',         room_type: 'Private Room',   unit: 'rooms', capacity: 1, rooms: 1, room_size: 1, gender_rule: 'any',         label: '1 room' },
+  { venue: 'La Rocha · Deluxe',         room_type: 'Double Sharing', unit: 'beds',  capacity: 2, rooms: 1, room_size: 2, gender_rule: 'same_gender', label: '1 room × 2 beds' },
+  { venue: 'La Rocha · Deluxe',         room_type: 'Private Room',   unit: 'rooms', capacity: 2, rooms: 2, room_size: 1, gender_rule: 'any',         label: '2 rooms' },
   { venue: 'Festival Access', room_type: 'Full Festival Pass',          unit: 'beds', capacity: 999, room_size: 1, gender_rule: 'any', label: 'unlimited' },
   { venue: 'Festival Access', room_type: 'Weekend Pass',                unit: 'beds', capacity: 200, room_size: 1, gender_rule: 'any', label: '200 passes' },
   { venue: 'Festival Access', room_type: 'Single Day Pass',             unit: 'beds', capacity: 300, room_size: 1, gender_rule: 'any', label: '300 passes' },
@@ -96,8 +96,8 @@ const ROOM_LABELS = {
     'Private Room':   ['LRU-P01','LRU-P02'],
   },
   'La Rocha · Deluxe': {
-    'Double Sharing': ['LRD-D01','LRD-D02'],
-    'Private Room':   ['LRD-P01'],
+    'Double Sharing': ['LRD-D01'],
+    'Private Room':   ['LRD-P01','LRD-P02'],
   },
 };
 
