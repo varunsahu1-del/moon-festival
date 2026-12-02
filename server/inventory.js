@@ -322,9 +322,14 @@ function genderFreeBeds(db, venue, room_type, labels, room_size, gender) {
   return free;
 }
 
+// Room types closed to new bookings even though the count shows a free bed.
+// Ourem Palace double sharing: the last bed (OW-D02) is taken by facilitator Kunwar, who has no booking.
+const CLOSED_ROOM_TYPES = new Set(['Ourem Palace::Double Sharing']);
+
 function checkAvailability(db, venue, room_type, guestCount, guests = []) {
   const config = INVENTORY.find(i => i.venue === venue && i.room_type === room_type);
   if (!config) return { available: false, reason: `Unknown venue or room type: ${venue} · ${room_type}` };
+  if (CLOSED_ROOM_TYPES.has(`${venue}::${room_type}`)) return { available: false, reason: `${venue} ${room_type} is fully booked.` };
 
   const newMales   = guests.filter(g => g.gender === 'Male').length;
   const newFemales = guests.filter(g => g.gender === 'Female').length;
@@ -503,6 +508,9 @@ function getInventoryStats(db) {
     });
   }
 
+  for (const st of stats) {
+    if (CLOSED_ROOM_TYPES.has(`${st.venue}::${st.room_type}`)) { st.available = 0; st.sold_out = true; }
+  }
   return stats;
 }
 
