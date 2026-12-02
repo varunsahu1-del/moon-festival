@@ -12,7 +12,7 @@ const INVENTORY = [
   { venue: 'Bhakti Kutir', room_type: 'Double Sharing', unit: 'beds',  capacity: 26, rooms: 13, room_size: 2, gender_rule: 'same_gender', label: '13 rooms × 2' },
   { venue: 'Bhakti Kutir', room_type: 'Triple Sharing', unit: 'beds',  capacity: 18, rooms: 6,  room_size: 3, gender_rule: 'same_gender', label: '6 rooms × 3' },
   // Was 3 rooms; the third was converted into the 'Room for 4' below (2026-11-15).
-  { venue: 'Bhakti Kutir', room_type: 'Private Room',   unit: 'rooms', capacity: 3,  rooms: 3,  room_size: 1, gender_rule: 'any',         label: '3 rooms' },
+  { venue: 'Bhakti Kutir', room_type: 'Private Room',   unit: 'rooms', capacity: 2,  rooms: 2,  room_size: 1, gender_rule: 'any',         label: '2 rooms' },
   { venue: 'Bhakti Kutir', room_type: '4 Bed Mixed Dorm', unit: 'beds',  capacity: 4,  rooms: 1,  room_size: 4, gender_rule: 'any', label: '4 beds' },
   { venue: 'Bhakti Kutir', room_type: '6 Bed Dorm',     unit: 'beds',  capacity: 6,  rooms: 1,  room_size: 6, gender_rule: 'any',         label: '6 beds' },
   // 4 sharing room (one room, 4 single beds, mixed). Shown on its own card in tickets.html.
@@ -83,7 +83,7 @@ const ROOM_LABELS = {
   'Bhakti Kutir': {
     'Double Sharing': ['BK-D01','BK-D02','BK-D03','BK-D04','BK-D05','BK-D06','BK-D07','BK-D08','BK-D09','BK-D10','BK-D11','BK-D13','BK-D14'],
     'Triple Sharing': ['BK-T01','BK-T02','BK-T03','BK-T04','BK-T05','BK-T06'],
-    'Private Room':    ['BK-S01','BK-S02','BK-S03'],
+    'Private Room':    ['BK-S01','BK-S03'],
     '4 Bed Dorm':     ['DORM-F4'],
     '6 Bed Dorm':     ['DORM-M6'],
     'Room for 4':     ['BK-Q01'],
