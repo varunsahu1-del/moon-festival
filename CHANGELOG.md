@@ -133,3 +133,4 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 | 2026-11-27 | Tickets: hide the Two Ways to Join Moon banner | tickets.html | cd808ab | Yes |
 | 2026-11-27 | Tickets: wording changed from three to four events available as standalone tickets | tickets.html | 5aaa099 | Yes |
 | 2026-12-02 | La Rocha Deluxe inventory: double sharing 2 rooms to 1 (empty LRD-D02 removed), private 1 room to 2 (LRD-P02 added) | server/inventory.js | 3f4e743 | Yes |
+| 2026-12-02 | Bhakti Kutir private inventory: 3 rooms to 2 (empty BK-S02 removed) | server/inventory.js | dfddcd5 | Yes |
