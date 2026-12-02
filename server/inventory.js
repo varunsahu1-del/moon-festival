@@ -328,6 +328,11 @@ function genderFreeBeds(db, venue, room_type, labels, room_size, gender) {
 const CLOSED_ROOM_TYPES = new Set([
   'Ourem Palace::Double Sharing',
   'Teraria::Double Sharing', 'Teraria::Triple Sharing', 'Teraria::Private Room',
+  // Bhakti Kutir triple: the last bed is facilitator Sadashiv's (spare bed with Kainaz and Sheena).
+  'Bhakti Kutir::Triple Sharing',
+  // La La Land is not taken this year (hidden on the site).
+  'La La Land Chalets::Double Sharing', 'La La Land Chalets::Private Room',
+  'La La Land Cottages::Double Sharing', 'La La Land Cottages::Private Room',
 ]);
 
 function checkAvailability(db, venue, room_type, guestCount, guests = []) {
