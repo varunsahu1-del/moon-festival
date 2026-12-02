@@ -29,6 +29,10 @@ The CLAUDE.md in the parent folder is about DaVinci video editing. Ignore it for
    property (not to Moon) on a booking, via `POST /api/bookings/:ref/direct-payment`. It needs an amount, a property,
    a date and a reason, is stored as a list on the booking and logged. It never changes `total_price`, `status`,
    add-ons, room or any other field.
+   **Eighth exception (decided by Varun, 2026-12-02):** the admin may mark one paid booking as a team bed at no
+   charge via `POST /api/bookings/:ref/mark-team`. It sets `total_price` to 0, moves the old total into `discount`,
+   sets the discount reason to "Team" and the organiser note, needs a note and is logged. It never changes add-ons,
+   `extra_addons`, payments, room, venue or status.
 2. **Change only what was asked.** One change per request. No refactors, restyling, renames,
    "while I'm here" fixes or dependency updates. If you spot another problem, report it; don't fix it.
 3. **Nothing reaches the server except through `scripts/deploy.sh`.** No scp/rsync of files, no

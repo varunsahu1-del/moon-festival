@@ -302,6 +302,25 @@ router.post('/api/bookings/:ref/waive-gst', requireAdmin, (req, res) => {
   res.json({ ok: true, no_gst: newFlag });
 });
 
+// Mark one PAID booking as a team bed at no charge (CLAUDE.md rule 1, eighth exception).
+// Sets total_price to 0, moves the old total into the discount, sets the discount reason to "Team" and the organiser note.
+// Needs a note. Logged. Never touches add-ons, extra_addons, payments, room, venue or status.
+router.post('/api/bookings/:ref/mark-team', requireAdmin, (req, res) => {
+  const booking = db.prepare('SELECT id, booking_ref, status, total_price, discount, discount_reason FROM bookings WHERE booking_ref=? AND deleted_at IS NULL').get(req.params.ref);
+  if (!booking) return res.status(404).json({ error: 'Booking not found' });
+  if (booking.status !== 'paid') return res.status(400).json({ error: 'Only paid bookings can be marked as team here' });
+  const note = String(req.body.note || '').trim();
+  if (!note) return res.status(400).json({ error: 'A note is required' });
+  const oldTotal = Math.round(parseFloat(String(booking.total_price ?? '').replace(/[^\d.]/g, '')) || 0);
+  const oldDiscount = Math.round(Number(booking.discount) || 0);
+  const newDiscount = oldDiscount + oldTotal;
+  db.prepare("UPDATE bookings SET total_price=0, discount=?, discount_reason='Team', organizer_note=? WHERE id=?").run(newDiscount, note, booking.id);
+  db.prepare('INSERT INTO booking_log (booking_ref, type, note) VALUES (?, ?, ?)').run(
+    booking.booking_ref, 'edit', `Marked as team, no charge. Pre-GST total ₹${oldTotal.toLocaleString('en-IN')} → ₹0; discount ₹${oldDiscount.toLocaleString('en-IN')} → ₹${newDiscount.toLocaleString('en-IN')}. Note: ${note}`
+  );
+  res.json({ ok: true, total_price: 0, discount: newDiscount });
+});
+
 router.get('/api/bookings/:ref/addon-log', requireAdmin, (req, res) => {
   const logs = db.prepare('SELECT note, created_at FROM addon_log WHERE booking_ref=? ORDER BY created_at ASC').all(req.params.ref);
   res.json(logs);
