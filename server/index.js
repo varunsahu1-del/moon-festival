@@ -52,8 +52,10 @@ app.get('/api/public/tribal-lunch', (() => {
 })());
 app.use('/img', require('./routes/images'));
 
-// Halfmoon poster QR redirect → festival pass page with promo auto-applied
-app.get('/halfmoon', (req, res) => res.redirect(301, '/tickets.html?promo=HALFMOON#booking-section'));
+// Season closed (2026 over, 2027 not open yet): booking pages go to the holding page.
+// Admin, my-booking, pay, UPI/bank pay pages and payment webhooks keep working.
+const SEASON_CLOSED_PAGES = ['tickets', 'book', 'stay', 'pricing', 'accommodations', 'venue', 'festival-pass', 'moonfam'];
+app.get(['/halfmoon', ...SEASON_CLOSED_PAGES.flatMap(p => [`/${p}`, `/${p}.html`])], (req, res) => res.redirect(302, '/'));
 
 // Custom payment page + API
 app.get('/pay', (req, res) => res.sendFile('pay.html', { root: path.join(__dirname, '..') }));
@@ -76,7 +78,9 @@ function getPartial(name) {
 }
 
 app.use((req, res, next) => {
-  let filePath = path.join(ROOT, req.path === '/' ? 'index.html' : req.path);
+  // Season closed: the home page is the 2027 holding page
+  const isHome = req.path === '/' || req.path === '/index.html';
+  let filePath = path.join(ROOT, isHome ? 'coming-2027.html' : req.path);
   // Clean URL support: try appending .html if no extension and file doesn't exist
   if (!path.extname(req.path) && !fs.existsSync(filePath)) {
     const withHtml = filePath + '.html';

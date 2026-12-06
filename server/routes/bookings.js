@@ -71,6 +71,8 @@ router.get('/promo/:code', (req, res) => {
 // POST /api/bookings/create
 // Body: { venue, roomType, totalPrice, guests: [{full_name, whatsapp, email, city, age}] }
 router.post('/create', async (req, res) => {
+  // Season closed: no new public bookings until Moon 2027 opens
+  return res.status(403).json({ error: 'Bookings for Moon Festival 2026 are closed. Moon 2027 (26–28 Nov 2027) opens soon.' });
   try {
     let { venue, roomType, totalPrice, guests, gstNumber, gstName, addons, organizerNote, promoCode, daysSelected, referralSource } = req.body;
 
