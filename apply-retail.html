@@ -12,8 +12,8 @@
   <link rel="icon" type="image/png" href="Favicons/Yellow Transparency.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apply — Retail Vendors · Moon Festival 2026</title>
-  <meta name="description" content="Apply to set up a retail stall at Moon Festival 2026. Artisanal products, conscious clothing, wellness goods, crystals, and handmade wares." />
+  <title>Apply — Retail Vendors · Moon Festival 2027</title>
+  <meta name="description" content="Apply to set up a retail stall at Moon Festival 2027. Artisanal products, conscious clothing, wellness goods, crystals, and handmade wares." />
   <link rel="stylesheet" href="styles.css" />
   <style>
     :root { --ink: #191406; --ink-2: #191406; }
@@ -117,7 +117,7 @@
         <path d="M32 10 L32 6" stroke="#B06030" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
         <circle cx="32" cy="5" r="1.2" stroke="#B06030" stroke-width="0.6" fill="none" opacity="0.5"/>
       </svg>
-      <p style="font-family:'Josefin Sans',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#EDD4B2;margin:0 0 1.8rem;">Moon Flea · 27–30 Nov 2026</p>
+      <p style="font-family:'Josefin Sans',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#EDD4B2;margin:0 0 1.8rem;">Moon Flea · 26–28 Nov 2027</p>
       <p style="font-family:'Open Sans',sans-serif;font-size:clamp(0.9rem,1.6vw,1.05rem);font-weight:300;letter-spacing:0.02em;line-height:2.2;color:#EDD4B2;margin:0 0 1.8rem;">We call upon <strong style="font-weight:600;">artists, designers, jewellery creators</strong> and <strong style="font-weight:600;">thoughtful brands</strong> whose work carry a story — whether you express through art, fashion or handcrafted treasures, or if you're looking to transform Moon-beings with glittery makeup, colourful braids and temporary tattoos, we'd love to hear from you.</p>
       <div id="stallGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
         <div style="overflow:hidden;aspect-ratio:1/1;cursor:pointer;" onclick="openStallLightbox(0)"><img src="Stall PAge Images/1.webp" alt="Moon Flea stall" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.88);transition:filter 0.4s;" onmouseover="this.style.filter='brightness(1)'" onmouseout="this.style.filter='brightness(0.88)'"/></div>
@@ -231,6 +231,18 @@
       </div>
     </div>
 
+    <!-- Deadlines -->
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4rem;">
+      <div style="background:rgba(176,96,48,0.03);padding:10px 14px;text-align:center;border:0.5px solid rgba(176,96,48,0.5);box-shadow:0 0 0 3px rgba(176,96,48,0.08),inset 0 0 0 1px rgba(176,96,48,0.12);clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);">
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(237,212,178,0.7);margin-bottom:5px;">Application Deadline</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:1rem;letter-spacing:0.06em;color:#EDD4B2;font-weight:500;">5 August 2027</div>
+      </div>
+      <div style="background:rgba(176,96,48,0.03);padding:10px 14px;text-align:center;border:0.5px solid rgba(176,96,48,0.5);box-shadow:0 0 0 3px rgba(176,96,48,0.08),inset 0 0 0 1px rgba(176,96,48,0.12);clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);">
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(237,212,178,0.7);margin-bottom:5px;">Notification By</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:1rem;letter-spacing:0.06em;color:#EDD4B2;font-weight:500;">5 September 2027</div>
+      </div>
+    </div>
+
     <!-- Application Form -->
     <div class="reveal" style="text-align:center;margin:4rem 0 2rem;">
       <svg width="48" height="44" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto 1.2rem;">
@@ -323,7 +335,7 @@
 
         </div>
 
-        <p style="font-family:'Open Sans',sans-serif;font-size:clamp(0.8rem,1.3vw,0.88rem);font-weight:300;color:rgba(237,212,178,0.7);letter-spacing:0.04em;line-height:1.7;margin:1.5rem 0 0;">We will review your application & only successful applicants will be notified by 25 September 2026.</p>
+        <p style="font-family:'Open Sans',sans-serif;font-size:clamp(0.8rem,1.3vw,0.88rem);font-weight:300;color:rgba(237,212,178,0.7);letter-spacing:0.04em;line-height:1.7;margin:1.5rem 0 0;">We will review your application & only successful applicants will be notified by 5 September 2027.</p>
       </form>
     </div>
 
@@ -445,7 +457,7 @@
       });
       var data = await res.json();
       if (res.ok) {
-        form.innerHTML = '<div style="text-align:center;padding:3rem 0;"><p style="font-family:\'Josefin Sans\',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#B06030;margin:0 0 1rem;">Application Received</p><p style="font-family:\'Open Sans\',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(237,212,178,0.75);line-height:1.8;margin:0;">Thank you! We\'ll review your application and get back to you by 25 September 2026.</p></div>';
+        form.innerHTML = '<div style="text-align:center;padding:3rem 0;"><p style="font-family:\'Josefin Sans\',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#B06030;margin:0 0 1rem;">Application Received</p><p style="font-family:\'Open Sans\',sans-serif;font-size:0.95rem;font-weight:300;color:rgba(237,212,178,0.75);line-height:1.8;margin:0;">Thank you! We\'ll review your application and get back to you by 5 September 2027.</p></div>';
       } else {
         if (btn) { btn.disabled = false; btn.textContent = originalText; }
         alert(data.error || 'Something went wrong. Please try again.');
