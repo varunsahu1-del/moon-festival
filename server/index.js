@@ -89,7 +89,7 @@ app.use((req, res, next) => {
   if (!filePath.endsWith('.html') || !fs.existsSync(filePath)) return next();
   let html = fs.readFileSync(filePath, 'utf8');
   html = html.replace('<!-- NAV -->', getPartial('nav.html'));
-  html = html.replace('<!-- FOOTER -->', getPartial('footer.html'));
+  html = html.replace('<!-- FOOTER -->', getPartial('footer.html').replace('{{YEAR}}', String(new Date().getFullYear())));
   res.type('html').send(html);
 });
 
