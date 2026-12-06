@@ -39,7 +39,7 @@ after=$(git rev-parse --short HEAD)
 n_after=$(sqlite3 data/moonfestival.db 'select count(*) from bookings;')
 fail=0
 for p in / /tickets.html /book.html /api/public/pricing; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "localhost:4000$p")
+  code=$(curl -sL -o /dev/null -w '%{http_code}' "localhost:4000$p")
   echo "  $p -> $code"; [ "$code" = 200 ] || fail=1
 done
 code=$(curl -s -o /dev/null -w '%{http_code}' localhost:4000/data/moonfestival.db)
