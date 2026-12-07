@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="Favicons/Yellow Transparency.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Booking — Moon Festival 2026</title>
+  <title>Your Booking — Moon Festival 2027</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
     .mb-wrap {
@@ -211,7 +211,7 @@
     }
 
     function render(d) {
-      const arrivalDate = d.arrival_date === '26 Nov' ? '26th November 2026' : '27th November 2026';
+      const arrivalDate = d.arrival_date === '25 Nov' ? '25th November 2027' : '26th November 2027';
 
       const addonItems = d.addons
         ? d.addons.split('|').map(a => {
@@ -243,7 +243,7 @@
       }
 
       document.getElementById('mbContent').innerHTML =
-        '<p class="mb-eyebrow">Moon Festival 2026 · Your Booking</p>'
+        '<p class="mb-eyebrow">Moon Festival 2027 · Your Booking</p>'
         + '<p class="mb-ref">' + d.booking_ref + '</p>'
 
         + '<div class="mb-section">'
@@ -251,7 +251,7 @@
         + '<div class="mb-row"><p class="mb-value large">' + d.venue + '</p><p class="mb-value" style="color:rgba(237,212,178,0.55);font-size:0.85rem;">' + d.room_type + '</p></div>'
         + '<div class="mb-row"><p class="mb-label">Arrive</p><p class="mb-value">' + arrivalDate + '</p></div>'
         + '<div class="mb-row"><p class="mb-label">Check-In</p><p class="mb-value">2:30 PM onwards</p></div>'
-        + '<div class="mb-row"><p class="mb-label">Check-Out</p><p class="mb-value">30th November 2026, 11:00 AM</p></div>'
+        + '<div class="mb-row"><p class="mb-label">Check-Out</p><p class="mb-value">29th November 2027, 11:00 AM</p></div>'
         + '</div>'
 
         + '<div class="mb-divider"></div>'

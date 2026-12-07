@@ -25,7 +25,7 @@ router.post('/', async (req, res) => {
     const plink = await rzp.paymentLink.create({
       amount: Math.round(amount) * 100,
       currency: 'INR',
-      description: note || 'Moon Festival 2026 — Custom Payment',
+      description: note || 'Moon Festival 2027 — Custom Payment',
       customer: { name, email, contact },
       notify: { sms: true, email: true },
       reminder_enable: false,

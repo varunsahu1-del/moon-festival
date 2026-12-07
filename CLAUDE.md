@@ -1,7 +1,12 @@
 # Moon Festival website — rules for Claude
 
 This is a LIVE production site (www.moonfestival.in) taking real bookings and payments.
-The festival runs 26–30 Nov 2026. Until it ends, stability beats everything else.
+Moon Festival 2027: festival 26–28 Nov 2027, early arrival 25 Nov, check-out 29 Nov 11am. Stability beats everything else.
+The site stays on the holding page (`coming-2027.html`) until the admin clicks **Start Moon 2027** in dashboard Settings
+(`POST /admin/api/start-season`). That archives all 2026 data to `data/archive-2026.db`, clears the 2026 bookings,
+adds the five 2026 carry-forward credits (`carry_forwards` table, shown on the Dashboard tab), and sets `season: "2027"`
+and the 2027 phase calendar in `server/settings.json`. Booking numbers continue from MF-0237. 2026 data: see the final
+2026 backup (Mac, Google Drive, MOON SSD) and GitHub tag `season-2026`.
 
 The CLAUDE.md in the parent folder is about DaVinci video editing. Ignore it for website work.
 
@@ -40,8 +45,10 @@ The CLAUDE.md in the parent folder is about DaVinci video editing. Ignore it for
 4. **Never deploy without the user's explicit yes** for that specific change.
 5. **Never touch on the server:** `data/` (database, backups, screenshots), `.env`,
    `server/settings.json`.
-6. **Prices and the price phase change only when the user gives the exact figures.** Pricing is
-   locked to Phase 4 until the festival. Prices live in `server/inventory.js` (PRICING).
+6. **Prices and the price phase change only when the user gives the exact figures.** Prices live
+   in `server/inventory.js` (PRICING); 2027 prices are 2026 +10%, rounded to ₹100. Phase calendar 2027: Early Bird
+   to 31 Aug, Phase 2 Sep, Phase 3 Oct, Phase 4 from 1 Nov (`phaseDates` in settings.json). Add-on, pass and meal
+   prices are also hardcoded in `tickets.html` and the dashboard add-on lists; change them together.
 7. **No secrets in the repo, in CLAUDE.md, in the change log or in chat.** They live in `.env`.
 
 ## Every session, in this order

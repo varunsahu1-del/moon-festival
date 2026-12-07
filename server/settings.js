@@ -27,4 +27,11 @@ function resolvePhase() {
   return DEFAULT_PHASE;
 }
 
-module.exports = { readSettings, writeSettings, resolvePhase };
+// Moon 2027 opens when the admin runs "Start Moon 2027" in the dashboard (it archives 2026
+// and sets season to 2027). Until then the site shows the holding page and takes no bookings.
+const CURRENT_SEASON = '2027';
+function seasonOpen() {
+  return String(readSettings().season || '') === CURRENT_SEASON;
+}
+
+module.exports = { readSettings, writeSettings, resolvePhase, seasonOpen, CURRENT_SEASON };

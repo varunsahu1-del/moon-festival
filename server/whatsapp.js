@@ -71,7 +71,7 @@ function buildHtml({ today, totalBookings, pending, totalGuests, newApps, revenu
   <div style="background:#fff;border:1px solid #e5ddd5;border-top:3px solid #B06030;">
 
     <div style="padding:28px 32px 24px;border-bottom:1px solid #ede8e2;">
-      <p style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#B06030;margin:0 0 4px;">Moon Festival 2026</p>
+      <p style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#B06030;margin:0 0 4px;">Moon Festival 2027</p>
       <p style="font-size:20px;font-weight:600;color:#3a2d24;margin:0;">Daily Report · ${today}</p>
     </div>
 
@@ -114,7 +114,7 @@ function buildHtml({ today, totalBookings, pending, totalGuests, newApps, revenu
     </div>
 
     <div style="padding:14px 32px;background:#faf7f4;border-top:1px solid #ede8e2;">
-      <p style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#b8a898;margin:0;">Moon Holistic Festival 2026 · Goa, India</p>
+      <p style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#b8a898;margin:0;">Moon Holistic Festival 2027 · Goa, India</p>
     </div>
   </div>
 </div>

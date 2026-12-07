@@ -71,15 +71,17 @@ router.get('/promo/:code', (req, res) => {
 // POST /api/bookings/create
 // Body: { venue, roomType, totalPrice, guests: [{full_name, whatsapp, email, city, age}] }
 router.post('/create', async (req, res) => {
-  // Season closed: no new public bookings until Moon 2027 opens
-  return res.status(403).json({ error: 'Bookings for Moon Festival 2026 are closed. Moon 2027 (26–28 Nov 2027) opens soon.' });
+  // No public bookings until Moon 2027 is started from the dashboard
+  if (!require('../settings').seasonOpen()) {
+    return res.status(403).json({ error: 'Bookings for Moon Festival 2027 (26–28 Nov 2027) open soon.' });
+  }
   try {
     let { venue, roomType, totalPrice, guests, gstNumber, gstName, addons, organizerNote, promoCode, daysSelected, referralSource } = req.body;
 
-    // Derive arrival date from addons — extra day add-on means 26 Nov, otherwise 27 Nov
+    // Derive arrival date from addons — extra day add-on means 25 Nov, otherwise 26 Nov
     const addonNames = addons ? addons.split('|').map(a => a.split(':').slice(1).join(':').trim().toLowerCase()) : [];
-    const hasExtraDay = addonNames.some(n => n.includes('extra day') || n.includes('26 nov'));
-    const arrival_date = hasExtraDay ? '26 Nov' : '27 Nov';
+    const hasExtraDay = addonNames.some(n => n.includes('extra day') || n.includes('25 nov'));
+    const arrival_date = hasExtraDay ? '25 Nov' : '26 Nov';
     if (!venue || !roomType || !totalPrice || !Array.isArray(guests) || !guests.length) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
@@ -95,11 +97,6 @@ router.post('/create', async (req, res) => {
       totalPrice = quote.totalBase;
       daysSelected = quote.daysSelected;
       addons = null;
-    }
-
-    // La Rocha is closed to new bookings (hidden from the site)
-    if (typeof venue === 'string' && venue.startsWith('La Rocha')) {
-      return res.status(400).json({ error: 'La Rocha is no longer available for booking.' });
     }
 
     // Validate gender when provided — allows blank/null but rejects nonsense values
@@ -221,7 +218,7 @@ router.post('/create', async (req, res) => {
           amount: amountPaise,
           currency: 'INR',
           accept_partial: false,
-          description: `Moon Festival 2026 — ${venue} · ${roomType}. Base ₹${baseAmount.toLocaleString('en-IN')} + GST ₹${gst.toLocaleString('en-IN')} = ₹${amountWithGst.toLocaleString('en-IN')}.`,
+          description: `Moon Festival 2027 — ${venue} · ${roomType}. Base ₹${baseAmount.toLocaleString('en-IN')} + GST ₹${gst.toLocaleString('en-IN')} = ₹${amountWithGst.toLocaleString('en-IN')}.`,
           customer: {
             name:    guests[0]?.full_name || '',
             email:   guests[0]?.email || '',
@@ -552,7 +549,7 @@ router.post('/upi-collect', async (req, res) => {
       order_id: booking.razorpay_order_id,
       email: primaryGuest?.email || 'guest@moonfestival.in',
       contact: (primaryGuest?.whatsapp || '9999999999').replace(/\D/g, ''),
-      description: `Moon Festival 2026 · ${booking.venue} · ${booking.room_type}`,
+      description: `Moon Festival 2027 · ${booking.venue} · ${booking.room_type}`,
       vpa: customer_vpa,
       callback_url: `${req.protocol}://${req.get('host')}/booking-confirmed.html?ref=${booking_ref}&method=upi`,
     });

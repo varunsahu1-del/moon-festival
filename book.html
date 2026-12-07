@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="Favicons/Yellow Transparency.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Your Place — Moon Festival 2026</title>
+  <title>Book Your Place — Moon Festival 2027</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <!-- Meta Pixel Code -->
@@ -885,7 +885,7 @@ if (!addonsRaw && venue && roomType) {
 
 // Parse add-on names from "price:name|price:name" format
 const addonNames = addonsRaw ? addonsRaw.split('|').map(a => a.split(':').slice(1).join(':').trim().toLowerCase()) : [];
-const hasExtraDay   = addonNames.some(n => n.includes('extra day') || n.includes('26 nov'));
+const hasExtraDay   = addonNames.some(n => n.includes('extra day') || n.includes('25 nov'));
 const hasMeals      = addonNames.some(n => n.includes('meal'));
 const hasTribalLunch   = addonNames.some(n => n.includes('tribal'));
 const hasAyurveda      = addonNames.some(n => n.includes('ayurvedic'));
@@ -898,7 +898,7 @@ if (!venue || !roomType || !priceStr) {
   const fmt   = n => '₹' + n.toLocaleString('en-IN');
 
   const isFestivalOnly = venue === 'Festival Access';
-  const checkIn  = hasExtraDay ? '26 Nov' : '27 Nov';
+  const checkIn  = hasExtraDay ? '25 Nov' : '26 Nov';
 
   // Parse addons early so we can include them in GST/total
   const addonItemsEarly = addonsRaw
@@ -944,7 +944,7 @@ if (!venue || !roomType || !priceStr) {
 
   document.getElementById('bsVenueLine').textContent = venue;
   document.getElementById('bsRoomLine').textContent  = roomType;
-  document.getElementById('bsDateLine').textContent  = isFestivalOnly ? '' : checkIn + ' – 30 Nov';
+  document.getElementById('bsDateLine').textContent  = isFestivalOnly ? '' : checkIn + ' – 29 Nov';
   document.getElementById('bookSummaryCard').style.display = 'block';
   if (!isFestivalOnly) document.getElementById('promoSection').style.display = 'block';
   refreshPriceDisplay();
@@ -979,7 +979,7 @@ if (!venue || !roomType || !priceStr) {
   };
 
   const isDayPass = isFestivalOnly && roomType.toLowerCase().includes('day pass');
-  const stayLabel = hasExtraDay ? '4N / 5D Stay · 26–30 Nov' : '3N / 4D Stay · 27–30 Nov';
+  const stayLabel = hasExtraDay ? '4N / 5D Stay · 25–29 Nov' : '3N / 4D Stay · 26–29 Nov';
 
   // Paid items (priced)
   let paidRows = '';
@@ -1002,7 +1002,7 @@ if (!venue || !roomType || !priceStr) {
     includedRows += includedRow('All Workshops, Ceremonies &amp; Talks');
   }
   const is3DayPass = isFestivalOnly && roomType.toLowerCase().includes('3-day');
-  const includesBus = !isFestivalOnly || is3DayPass || roomType.includes('28 Nov');
+  const includesBus = !isFestivalOnly || is3DayPass || roomType.includes('27 Nov');
   if (includesBus) includedRows += includedRow('Festival Bus · Beach Evening');
 
   document.getElementById('bsPaidList').innerHTML     = paidRows;
@@ -1661,7 +1661,7 @@ async function reserveCashSpot(e) {
     });
   } catch (_) {}
 
-  const msg = encodeURIComponent(`Hi! I'd like to pay cash for my Moon Festival 2026 booking — ${ref}, ${venue}, ${roomType}, ₹${totalWithGst.toLocaleString('en-IN')}. Please let me know how to proceed.`);
+  const msg = encodeURIComponent(`Hi! I'd like to pay cash for my Moon Festival 2027 booking — ${ref}, ${venue}, ${roomType}, ₹${totalWithGst.toLocaleString('en-IN')}. Please let me know how to proceed.`);
   const confirmedUrl = `booking-confirmed.html?ref=${ref}&method=cash&amount=${totalWithGst}`;
   function openCashWa(waUrl) {
     _clearPendingBooking();
@@ -1684,7 +1684,7 @@ async function reserveBankSpot(e) {
 
   const ref = bookingData.booking_ref;
   const { venue, roomType, totalWithGst: twg } = _payState;
-  const msg = encodeURIComponent(`Hi! I'd like to pay via bank transfer for my Moon Festival 2026 booking — ${ref}, ${venue}, ${roomType}, ₹${twg.toLocaleString('en-IN')}. I've done the transfer and am sharing the UTR number.`);
+  const msg = encodeURIComponent(`Hi! I'd like to pay via bank transfer for my Moon Festival 2027 booking — ${ref}, ${venue}, ${roomType}, ₹${twg.toLocaleString('en-IN')}. I've done the transfer and am sharing the UTR number.`);
   document.getElementById('bankBookingRef').textContent = ref;
   document.getElementById('bankWaVarun').href = `https://wa.me/919820791100?text=${msg}`;
   document.getElementById('bankWaKaran').href = `https://wa.me/919930920313?text=${msg}`;
@@ -1760,7 +1760,7 @@ async function launchRazorpay() {
     amount,
     currency: 'INR',
     order_id,
-    name: 'Moon Festival 2026',
+    name: 'Moon Festival 2027',
     description: venue + ' · ' + roomType,
     prefill: { name: guests[0].full_name, email: guests[0].email, contact: guests[0].whatsapp },
     theme: { color: '#B06030' },
@@ -1777,7 +1777,7 @@ async function launchRazorpay() {
       } catch (_) {}
       _clearPendingBooking();
       const _rpTotal = _payState ? Math.round(_payState.totalWithGst) : 0;
-      if (window.fbq && _rpTotal > 0) fbq('track', 'Purchase', { value: _rpTotal, currency: 'INR', content_name: 'Moon Festival 2026 Booking', content_ids: [bookingData.booking_ref] });
+      if (window.fbq && _rpTotal > 0) fbq('track', 'Purchase', { value: _rpTotal, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [bookingData.booking_ref] });
       window.location.href = 'booking-confirmed.html?ref=' + bookingData.booking_ref + '&method=razorpay&amount=' + _rpTotal + '&pixel_fired=1';
     },
     modal: { ondismiss: function() { document.getElementById('payOverlay').classList.add('open'); } },

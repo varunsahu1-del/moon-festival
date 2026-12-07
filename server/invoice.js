@@ -58,7 +58,7 @@ function generateInvoice({ booking, guests }) {
     doc.fillColor(MUTED).font('Lato-Light').fontSize(9)
        .text('MOON HOLISTIC FESTIVAL', M, y, { characterSpacing: 2 });
     doc.fillColor(BROWN).font('Lato-Light').fontSize(11)
-       .text('27 – 30 Nov 2026  ·  Palolem, South Goa', M, y + 14);
+       .text('26 – 29 Nov 2027  ·  Palolem, South Goa', M, y + 14);
 
     // TAX INVOICE label + ref right-aligned
     doc.fillColor(MUTED).font('Lato-Light').fontSize(9)
@@ -186,7 +186,7 @@ function generateInvoice({ booking, guests }) {
     doc.fillColor(BROWN).font('Lato-Regular').fontSize(11)
        .text(SERVICE, colDesc, y, { width: colSAC - colDesc - 8 });
     doc.fillColor(SUB).font('Lato-Light').fontSize(10)
-       .text('27–30 November 2026', colDesc, y + 16, { width: colSAC - colDesc - 8 });
+       .text('26–29 November 2027', colDesc, y + 16, { width: colSAC - colDesc - 8 });
     doc.fillColor(MUTED).font('Lato-Light').fontSize(10)
        .text(SAC_CODE, colSAC, y, { width: 46, align: 'right' });
     doc.fillColor(SUB).font('Lato-Light').fontSize(11)
@@ -318,7 +318,7 @@ function generateInvoice({ booking, guests }) {
     doc.fillColor(MUTED).font('Lato-Light').fontSize(9.5)
        .text('Thank you for being part of Moon. We cannot wait to see you in Goa.', M, footY + 12, { width: CW, align: 'center' });
     doc.fillColor(SUB).font('Lato-Light').fontSize(10)
-       .text('Moon Holistic Festival 2026  ·  Palolem Beach, South Goa  ·  moonyogaadventures@gmail.com', M, footY + 27, { width: CW, align: 'center' });
+       .text('Moon Holistic Festival 2027  ·  Palolem Beach, South Goa  ·  moonyogaadventures@gmail.com', M, footY + 27, { width: CW, align: 'center' });
 
     doc.end();
   });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Reports — Moon Festival 2026</title>
+  <title>Reports — Moon Festival 2027</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap');
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -329,9 +329,9 @@ function toggleMobileMenu() {
     </div>
     <div class="venue-filter" id="tribal-venue-filter"></div>
     <div class="sub-tabs">
-      <button class="sub-tab-btn active" id="tribal-btn-27" onclick="switchTribalDay(27)">27 Nov</button>
+      <button class="sub-tab-btn active" id="tribal-btn-26" onclick="switchTribalDay(26)">26 Nov</button>
+      <button class="sub-tab-btn" id="tribal-btn-27" onclick="switchTribalDay(27)">27 Nov</button>
       <button class="sub-tab-btn" id="tribal-btn-28" onclick="switchTribalDay(28)">28 Nov</button>
-      <button class="sub-tab-btn" id="tribal-btn-29" onclick="switchTribalDay(29)">29 Nov</button>
     </div>
     <div class="panel-count" id="tribal-count" style="margin-bottom:12px;"></div>
     <div class="tbl-wrap">
@@ -411,7 +411,7 @@ function toggleMobileMenu() {
   <div id="panel-prearrival" class="tab-panel">
     <div class="panel-head">
       <div>
-        <div class="panel-title">Pre-Arrival (26 Nov)</div>
+        <div class="panel-title">Pre-Arrival (25 Nov)</div>
         <div class="panel-count" id="prearrival-count"></div>
       </div>
       <div class="panel-actions">
@@ -442,7 +442,7 @@ function toggleMobileMenu() {
 <script>
   // ── State ──────────────────────────────────────────────────────────────
   let currentTab = 'rooming';
-  let tribalDay = 27;
+  let tribalDay = 26;
   const data = { rooming: null, tribal: null, massage: null, prearrival: null, scooter: null };
   const venueFilter = { rooming: 'all', tribal: 'all', massage: 'all', prearrival: 'all', scooter: 'all' };
 
@@ -485,7 +485,7 @@ function toggleMobileMenu() {
   function switchTribalDay(day) {
     tribalDay = day;
     document.querySelectorAll('.sub-tab-btn').forEach((b, i) => {
-      b.classList.toggle('active', [27, 28, 29][i] === day);
+      b.classList.toggle('active', [26, 27, 28][i] === day);
     });
     if (data.tribal) renderTribal(data.tribal);
   }
@@ -594,8 +594,8 @@ function toggleMobileMenu() {
 
   // ── Render Tribal ──────────────────────────────────────────────────────
   function renderTribal(allDays) {
-    const allRows = [...(allDays['day27']||[]), ...(allDays['day28']||[]), ...(allDays['day29']||[])];
-    [27, 28, 29].forEach(d => {
+    const allRows = [...(allDays['day26']||[]), ...(allDays['day27']||[]), ...(allDays['day28']||[])];
+    [26, 27, 28].forEach(d => {
       const btn = document.getElementById('tribal-btn-' + d);
       if (btn) btn.textContent = d + ' Nov (' + (allDays['day' + d] || []).length + ')';
     });

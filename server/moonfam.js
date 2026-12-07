@@ -474,7 +474,7 @@ const GIGS = [
   }
 ];
 // All gigs are 900.
-const GIG_PRICE = 900;
+const GIG_PRICE = 1000; // Moon 2027: ₹900 + 10%, rounded
 const gigPrice = () => GIG_PRICE;
 
 let workshopCache = null;

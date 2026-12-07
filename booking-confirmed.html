@@ -12,8 +12,8 @@
   <link rel="icon" type="image/png" href="Favicons/Yellow Transparency.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Booking Confirmed — Moon Festival 2026</title>
-  <meta name="description" content="Your Moon Festival 2026 booking is confirmed." />
+  <title>Booking Confirmed — Moon Festival 2027</title>
+  <meta name="description" content="Your Moon Festival 2027 booking is confirmed." />
   <link rel="stylesheet" href="styles.css" />
   <!-- Meta Pixel Code -->
   <script>
@@ -131,7 +131,7 @@
 <body>
 <div class="confirmed-page">
   <div class="confirmed-icon" id="confIcon">🌙</div>
-  <div class="confirmed-eyebrow">Moon Festival 2026</div>
+  <div class="confirmed-eyebrow">Moon Festival 2027</div>
   <div class="confirmed-title" id="confTitle">Booking Received</div>
   <div class="confirmed-ref" id="confRef"></div>
 
@@ -155,7 +155,7 @@
   // Fire Meta Pixel Purchase event (skip Razorpay — already fired in book.html with correct fee-inclusive amount)
   const pixelFired = params.get('pixel_fired') === '1';
   if (window.fbq && amount > 0 && !pixelFired) {
-    fbq('track', 'Purchase', { value: amount, currency: 'INR', content_name: 'Moon Festival 2026 Booking', content_ids: [ref] });
+    fbq('track', 'Purchase', { value: amount, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [ref] });
   }
 
   const icon  = document.getElementById('confIcon');
@@ -182,7 +182,7 @@
     title.textContent = 'Booking Confirmed';
     badge.textContent = 'Confirmed';
     badge.className   = 'confirmed-status-badge badge-confirmed';
-    msg.innerHTML     = `Your booking <strong>${ref}</strong> is confirmed! 🎉<br><br>A confirmation email with all the details has been sent to you. We can't wait to see you at Moon Festival 2026 — 27–30 November, South Goa.`;
+    msg.innerHTML     = `Your booking <strong>${ref}</strong> is confirmed! 🎉<br><br>A confirmation email with all the details has been sent to you. We can't wait to see you at Moon Festival 2027 — 26–29 November, South Goa.`;
   }
 })();
 </script>

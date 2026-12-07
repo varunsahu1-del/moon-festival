@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" href="/Favicons/Yellow Transparency.png">
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Admin Dashboard — Moon Festival 2026</title>
+  <title>Admin Dashboard — Moon Festival 2027</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1066,6 +1066,16 @@
   <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;border-bottom:1px solid rgba(42,34,24,0.08);padding-bottom:12px;flex-wrap:wrap;">
     <button onclick="openAddBooking()" class="add-booking-btn" style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;background:rgba(176,96,48,0.15);color:#B06030;border:0.5px solid rgba(176,96,48,0.5);padding:8px 18px;cursor:pointer;border-radius:2px;">+ Add Booking</button>
   </div>
+  <!-- Carry-forward credits from 2026 -->
+  <div id="carryFwdCard" style="display:none;background:#F0EBE2;border:1px solid rgba(42,34,24,0.08);border-radius:14px;padding:18px 20px;margin-bottom:22px;">
+    <div style="font-family:'Josefin Sans',sans-serif;font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(42,34,24,0.45);margin-bottom:10px;">Carried forward from Moon 2026</div>
+    <div class="table-wrap" style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-family:'DM Sans',sans-serif;font-size:13px;color:#2A2218;">
+      <thead><tr style="text-align:left;color:rgba(42,34,24,0.5);font-size:11px;">
+        <th style="padding:6px 8px;">Guest</th><th style="padding:6px 8px;">Contact</th><th style="padding:6px 8px;">2026 booking</th><th style="padding:6px 8px;">Credit</th><th style="padding:6px 8px;">Note</th><th style="padding:6px 8px;">Used on</th>
+      </tr></thead>
+      <tbody id="carryFwdBody"></tbody>
+    </table></div>
+  </div>
   <!-- Sales group -->
   <div style="font-family:'Josefin Sans',sans-serif;font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(42,34,24,0.35);margin-bottom:10px;">Sales</div>
   <div class="stats-grid" id="statsGrid" style="margin-bottom:20px;">
@@ -1329,7 +1339,7 @@
       <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(42,34,24,0.75);line-height:1.7;">
         <b>What it does:</b> Auto-applies discounted Festival Only Pass prices for South Goa travelers who scan the printed poster QR code. No code entry needed — the URL triggers it.<br><br>
         <b>Discounted prices:</b> Full Festival ₹9,000 · Weekend ₹6,000 · Single Day ₹3,000<br>
-        <b>Regular prices:</b> ₹21,000 · ₹14,500 · ₹7,500<br><br>
+        <b>Regular prices:</b> ₹23,100 · ₹16,000 · ₹8,300<br><br>
         <b>Ticket links:</b><br>
         <span style="font-size:12px;">🔗 Discounted (poster QR): </span>
         <a href="https://moonfestival.in/tickets.html#booking-section" target="_blank" style="font-size:12px;color:#B06030;word-break:break-all;">moonfestival.in/tickets.html#booking-section</a><br>
@@ -1350,13 +1360,13 @@
 
     <!-- Archive Season -->
     <div style="background:#F0EBE2;border-radius:14px;padding:28px 32px;max-width:560px;border:1px solid rgba(42,34,24,0.08);">
-      <div style="font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;color:#2A2218;margin-bottom:6px;">Archive Season & Reset</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;color:#2A2218;margin-bottom:6px;">Start Moon 2027</div>
       <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(42,34,24,0.55);line-height:1.6;margin-bottom:20px;">
-        Use this when the festival is over and you want a fresh start for the next year.<br>
-        This will save a full backup of all 2026 bookings, then wipe the system clean so you can start taking 2027 bookings.
+        Opens the full website for Moon 2027 (26–28 Nov 2027) and starts taking bookings.<br>
+        It first saves a full, checked copy of all 2026 data, then clears 2026 bookings from the dashboard. The 5 carry-forward guests appear on the Dashboard tab. Run it once.
       </div>
       <button onclick="openArchiveModal()" style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:9px 20px;background:rgba(176,60,40,0.1);border:1px solid rgba(176,60,40,0.3);color:#B03C28;border-radius:8px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='rgba(176,60,40,0.18)'" onmouseout="this.style.background='rgba(176,60,40,0.1)'">
-        Archive Season &amp; Reset…
+        Start Moon 2027…
       </button>
     </div>
 
@@ -1403,20 +1413,21 @@
   <!-- Archive Modal -->
   <div id="archiveModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;align-items:center;justify-content:center;">
     <div style="background:#F0EBE2;border-radius:16px;padding:36px;max-width:440px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
-      <div style="font-family:'DM Sans',sans-serif;font-size:18px;font-weight:600;color:#2A2218;margin-bottom:8px;">Archive Season</div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:18px;font-weight:600;color:#2A2218;margin-bottom:8px;">Start Moon 2027</div>
       <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(42,34,24,0.6);line-height:1.6;margin-bottom:20px;">
         This will:<br>
         <strong style="color:#2A2218;">1.</strong> Save a full backup → <code style="background:rgba(42,34,24,0.08);padding:1px 5px;border-radius:3px;font-size:12px;">data/archive-2026.db</code><br>
-        <strong style="color:#2A2218;">2.</strong> Permanently delete all bookings, guests &amp; applications<br>
-        <strong style="color:#2A2218;">3.</strong> Keep your admin login, inventory &amp; settings intact
+        <strong style="color:#2A2218;">2.</strong> Copy the 5 carry-forward guests into the 2027 dashboard<br>
+        <strong style="color:#2A2218;">3.</strong> Clear 2026 bookings, guests, logs, applications &amp; promo codes (newsletter list, room numbers, login &amp; settings stay)<br>
+        <strong style="color:#2A2218;">4.</strong> Open the full site with Early Bird prices; booking numbers continue from MF-0237
       </div>
       <div style="background:rgba(176,60,40,0.08);border:1px solid rgba(176,60,40,0.2);border-radius:8px;padding:12px 14px;margin-bottom:20px;">
-        <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:#B03C28;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Type ARCHIVE 2026 to confirm</div>
-        <input id="archiveConfirmInput" type="text" placeholder="ARCHIVE 2026" style="width:100%;font-family:'DM Sans',sans-serif;font-size:14px;padding:8px 10px;border:1px solid rgba(176,60,40,0.3);border-radius:6px;background:white;color:#2A2218;box-sizing:border-box;outline:none;" />
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:#B03C28;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Type START MOON 2027 to confirm</div>
+        <input id="archiveConfirmInput" type="text" placeholder="START MOON 2027" style="width:100%;font-family:'DM Sans',sans-serif;font-size:14px;padding:8px 10px;border:1px solid rgba(176,60,40,0.3);border-radius:6px;background:white;color:#2A2218;box-sizing:border-box;outline:none;" />
       </div>
       <div style="display:flex;gap:10px;">
         <button onclick="closeArchiveModal()" style="flex:1;font-family:'DM Sans',sans-serif;font-size:13px;padding:9px;background:rgba(42,34,24,0.08);border:none;border-radius:8px;color:rgba(42,34,24,0.6);cursor:pointer;">Cancel</button>
-        <button id="archiveConfirmBtn" onclick="confirmArchive()" style="flex:1;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:9px;background:#B03C28;border:none;border-radius:8px;color:white;cursor:pointer;opacity:0.4;transition:opacity 0.15s;" disabled>Archive &amp; Reset</button>
+        <button id="archiveConfirmBtn" onclick="confirmArchive()" style="flex:1;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:9px;background:#B03C28;border:none;border-radius:8px;color:white;cursor:pointer;opacity:0.4;transition:opacity 0.15s;" disabled>Start Moon 2027</button>
       </div>
       <div id="archiveStatus" style="margin-top:14px;font-family:'DM Sans',sans-serif;font-size:12px;text-align:center;color:rgba(42,34,24,0.5);"></div>
     </div>
@@ -1983,7 +1994,7 @@ async function loadInventoryDetail() {
   window.VENUE_PRICES  = config.pricing;
   window._currentPhase = config.phase || 'earlyBird';
   window.__GST_RATE    = config.gst_rate || 0.05;
-  window.__FOOD_PRICE  = config.food_price || 3600;
+  window.__FOOD_PRICE  = config.food_price || 4000;
   window.getVenuePrice = (venue, roomType) => {
     const tiers = window.VENUE_PRICES?.[venue]?.[roomType];
     if (!tiers) return 0;
@@ -3333,7 +3344,7 @@ function renderDrawer(booking, guests, breakdown) {
         </div>`}
         ${isFestivalPass ? `<div style="${FIELD}">
           <div style="${LBL}">Festival Dates</div>
-          <div style="${VAL}">${(()=>{const rt=booking.room_type||'';if(rt==='Full Festival Pass'||rt==='Festival Pass')return '27 · 28 · 29 Nov';if(rt==='Weekend Pass')return '28 · 29 Nov';if(booking.days_selected)return booking.days_selected.replace(/\s*\(.*?\)/g,'').trim();return '—';})()}</div>
+          <div style="${VAL}">${(()=>{const rt=booking.room_type||'';if(rt==='Full Festival Pass'||rt==='Festival Pass')return '26 · 27 · 28 Nov';if(rt==='Weekend Pass')return '27 · 28 Nov';if(booking.days_selected)return booking.days_selected.replace(/\s*\(.*?\)/g,'').trim();return '—';})()}</div>
         </div>` : (booking.arrival_date ? `<div style="${FIELD}">
           <div style="${LBL}">${COLS.arrival}</div>
           <div style="${VAL}">${(v=>{const m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?parseInt(m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(m[2])-1]:v;})(booking.arrival_date)}</div>
@@ -3523,13 +3534,13 @@ function renderDrawer(booking, guests, breakdown) {
     const isFestivalOnlyBooking = booking.venue === 'Festival Access';
     // Build catalog: existing addons + standard ones not yet booked
     const GUEST_ADDON_CATALOG = isFestivalOnlyBooking ? [] : [
-      { key: 'Arrive Early · 26 Nov',     price: null  }, // price varies by venue/room
-      { key: 'Meals · 27–29 Nov',         price: window.__FOOD_PRICE || 3600 },
+      { key: 'Arrive Early · 25 Nov',     price: null  }, // price varies by venue/room
+      { key: 'Meals · 26–28 Nov',         price: window.__FOOD_PRICE || 4000 },
+      { key: 'Tribal Lunch (26 Nov)',      price: 0 },
       { key: 'Tribal Lunch (27 Nov)',      price: 0 },
       { key: 'Tribal Lunch (28 Nov)',      price: 0 },
-      { key: 'Tribal Lunch (29 Nov)',      price: 0 },
-      { key: 'Ayurvedic Massage',          price: 1500 },
-      { key: 'Scooter Rental · 4 Days',   price: 2800 },
+      { key: 'Ayurvedic Massage',          price: 1700 },
+      { key: 'Scooter Rental · 4 Days',   price: 3100 },
     ];
     // Parse existing into map: label → price
     const existingMap = {};
@@ -4051,7 +4062,7 @@ async function recordDirectPayment(ref, btn) {
   if (!amount || !(Number(amount) > 0)) return;
   const to = prompt('Property it was paid to (e.g. Ourem, Bhakti Kutir, Destiny):');
   if (!to || !to.trim()) return;
-  const date = prompt('Date paid (e.g. 21-Nov-2026):');
+  const date = prompt('Date paid (e.g. 21-Nov-2027):');
   if (!date || !date.trim()) return;
   const note = prompt('Note (required, e.g. who paid, split between guests):');
   if (!note || !note.trim()) return;
@@ -5458,7 +5469,7 @@ async function submitAddBooking() {
         discount_reason,
         room_number: document.getElementById('ab-room-number').value.trim() || null,
         hotel_number: document.getElementById('ab-hotel-number')?.value.trim() || null,
-        arrival_date: (window._abAddons||[]).some(a=>a.name.includes('Arrive Early'))?'26 Nov':'27 Nov',
+        arrival_date: (window._abAddons||[]).some(a=>a.name.includes('Arrive Early'))?'25 Nov':'26 Nov',
         organizerNote: document.getElementById('ab-organizer-note')?.value.trim() || null,
         gst_number: document.getElementById('ab-gst-toggle')?.checked ? (document.getElementById('ab-gstin')?.value.trim().toUpperCase() || null) : null,
         gst_name: document.getElementById('ab-gst-toggle')?.checked ? (document.getElementById('ab-gst-name')?.value.trim() || null) : null,
@@ -5519,7 +5530,7 @@ async function submitAddBooking() {
           hotel_number: document.getElementById('ab-hotel-number')?.value.trim() || null,
           status: action,
           send_email: action === 'paid' && document.getElementById('ab-send-email').checked,
-          arrival_date: (window._abAddons||[]).some(a=>a.name.includes('Arrive Early'))?'26 Nov':'27 Nov',
+          arrival_date: (window._abAddons||[]).some(a=>a.name.includes('Arrive Early'))?'25 Nov':'26 Nov',
           organizerNote: document.getElementById('ab-organizer-note')?.value.trim() || null,
           gst_number: document.getElementById('ab-gst-toggle')?.checked ? (document.getElementById('ab-gstin')?.value.trim().toUpperCase() || null) : null,
           gst_name: document.getElementById('ab-gst-toggle')?.checked ? (document.getElementById('ab-gst-name')?.value.trim() || null) : null,
@@ -5557,11 +5568,11 @@ async function submitAddBooking() {
 }
 
 const AB_ADDON_CATALOG = [
-  { name: 'Arrive Early · 26 Nov', desc: 'Festival begins 7am on the 27th', price: 0, extraDayPrice: true },
-  { name: 'Meals at the Venue · 27–29 Nov', desc: '6 meals · brunch & dinner · per person', price: window.__FOOD_PRICE||3600 },
-  { name: 'Tribal Lunch',           desc: 'Included with meals · choose one day', price: 0, days: ['27 Nov','28 Nov','29 Nov'], mealsOnly: true },
-  { name: 'Ayurvedic Massage',      desc: 'Save ₹300 vs on-site price', price: 1500 },
-  { name: 'Scooter Rental · 4 Days', desc: '27–30 Nov · Per scooter', price: 2800 },
+  { name: 'Arrive Early · 25 Nov', desc: 'Festival begins 7am on the 26th', price: 0, extraDayPrice: true },
+  { name: 'Meals at the Venue · 26–28 Nov', desc: '6 meals · brunch & dinner · per person', price: window.__FOOD_PRICE||4000 },
+  { name: 'Tribal Lunch',           desc: 'Included with meals · choose one day', price: 0, days: ['26 Nov','27 Nov','28 Nov'], mealsOnly: true },
+  { name: 'Ayurvedic Massage',      desc: 'Save ₹300 vs on-site price', price: 1700 },
+  { name: 'Scooter Rental · 4 Days', desc: '26–29 Nov · Per scooter', price: 3100 },
 ];
 
 function abGetExtraDayPrice() {
@@ -5581,7 +5592,7 @@ function abSyncAddons() {
   const guestCount = Math.max(1, abGuestCount);
   const extraDay = abGetExtraDayPrice();
   window._abAddons = [];
-  const mealsSelected = !!wrap.querySelector(`[data-ao="${CSS.escape('Meals at the Venue · 27–29 Nov')}"].ab-ao-on`);
+  const mealsSelected = !!wrap.querySelector(`[data-ao="${CSS.escape('Meals at the Venue · 26–28 Nov')}"].ab-ao-on`);
   AB_ADDON_CATALOG.forEach(cat => {
     const price = cat.extraDayPrice ? extraDay : cat.price;
     if (cat.days) {
@@ -5612,7 +5623,7 @@ function abRenderAddonList() {
   const prevTribal = wrap.querySelector('input[name="ab-tribal-day"]:checked')?.value || null;
   wrap.innerHTML = '';
   const extraDay = abGetExtraDayPrice();
-  const mealsOnAtRender = prevChecked.has('Meals at the Venue · 27–29 Nov');
+  const mealsOnAtRender = prevChecked.has('Meals at the Venue · 26–28 Nov');
   AB_ADDON_CATALOG.forEach(cat => {
     const price = cat.extraDayPrice ? extraDay : cat.price;
     if (cat.days) {
@@ -6353,6 +6364,43 @@ function toggleMobileMenu() {
 }
 
 // ── Archive modal ────────────────────────────────────────────────────────────
+// ── Carry-forward credits from Moon 2026 ──────────────────────────────────────
+function cfEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+async function loadCarryForwards() {
+  try {
+    const card = document.getElementById('carryFwdCard');
+    const body = document.getElementById('carryFwdBody');
+    if (!card || !body) return;
+    const r = await fetch('/admin/api/carry-forwards');
+    if (!r.ok) return;
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length) { card.style.display = 'none'; return; }
+    body.innerHTML = rows.map(c => '<tr style="border-top:1px solid rgba(42,34,24,0.08);">' +
+      '<td style="padding:8px;font-weight:600;">' + cfEsc(c.guest_name || '—') + (c.city ? '<div style="font-weight:400;font-size:11px;color:rgba(42,34,24,0.5);">' + cfEsc(c.city) + '</div>' : '') + '</td>' +
+      '<td style="padding:8px;font-size:12px;">' + cfEsc(c.whatsapp || '') + '<br>' + cfEsc(c.email || '') + '</td>' +
+      '<td style="padding:8px;">' + cfEsc(c.from_ref) + '</td>' +
+      '<td style="padding:8px;white-space:nowrap;font-weight:600;">₹' + Number(c.credit_incl_gst || 0).toLocaleString('en-IN') + '</td>' +
+      '<td style="padding:8px;font-size:12px;color:rgba(42,34,24,0.7);">' + cfEsc(c.note || '') + '</td>' +
+      '<td style="padding:8px;"><input data-cf-id="' + Number(c.id) + '" value="' + cfEsc(c.used_on_ref || '') + '" placeholder="MF-0xxx" style="width:92px;font-family:inherit;font-size:12px;padding:5px 7px;border:1px solid rgba(42,34,24,0.2);border-radius:6px;background:white;" /></td>' +
+      '</tr>').join('');
+    body.querySelectorAll('input[data-cf-id]').forEach(inp => {
+      inp.addEventListener('change', async () => {
+        try {
+          const res = await fetch('/admin/api/carry-forwards/' + inp.dataset.cfId + '/used', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ used_on_ref: inp.value })
+          });
+          const d = await res.json();
+          inp.style.borderColor = d.ok ? 'rgba(74,128,112,0.6)' : '#B03C28';
+          if (!d.ok && d.error) alert(d.error);
+        } catch (_) { inp.style.borderColor = '#B03C28'; }
+      });
+    });
+    card.style.display = '';
+  } catch (_) {}
+}
+loadCarryForwards();
+
 function openArchiveModal() {
   document.getElementById('archiveConfirmInput').value = '';
   document.getElementById('archiveConfirmBtn').disabled = true;
@@ -6364,7 +6412,7 @@ function closeArchiveModal() {
   document.getElementById('archiveModal').style.display = 'none';
 }
 document.getElementById('archiveConfirmInput').addEventListener('input', function() {
-  const ok = this.value.trim() === 'ARCHIVE 2026';
+  const ok = this.value.trim() === 'START MOON 2027';
   const btn = document.getElementById('archiveConfirmBtn');
   btn.disabled = !ok;
   btn.style.opacity = ok ? '1' : '0.4';
@@ -6373,30 +6421,30 @@ async function confirmArchive() {
   const btn = document.getElementById('archiveConfirmBtn');
   const status = document.getElementById('archiveStatus');
   btn.disabled = true;
-  btn.textContent = 'Archiving…';
+  btn.textContent = 'Starting…';
   try {
-    const r = await fetch('/admin/api/archive-season', {
+    const r = await fetch('/admin/api/start-season', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ confirm_text: 'ARCHIVE 2026', year: '2026' })
+      body: JSON.stringify({ confirm_text: 'START MOON 2027' })
     });
     const d = await r.json();
     if (d.ok) {
       status.style.color = '#4A8070';
-      status.textContent = '✓ Archived to ' + d.archive + '. Page will reload.';
+      status.textContent = '✓ Moon 2027 started. ' + d.archived_bookings + ' bookings saved to ' + d.archive + '. Page will reload.';
       setTimeout(() => location.reload(), 2000);
     } else {
       status.style.color = '#B03C28';
       status.textContent = d.error || 'Something went wrong.';
       btn.disabled = false;
-      btn.textContent = 'Archive & Reset';
+      btn.textContent = 'Start Moon 2027';
       btn.style.opacity = '1';
     }
   } catch(e) {
     status.style.color = '#B03C28';
     status.textContent = 'Network error — try again.';
     btn.disabled = false;
-    btn.textContent = 'Archive & Reset';
+    btn.textContent = 'Start Moon 2027';
     btn.style.opacity = '1';
   }
 }
@@ -6506,12 +6554,12 @@ function _rebuildAddonsList(ref, addons) {
 }
 
 const ADDON_CATALOG = [
-  { name: 'Arrive Early · 26 Nov',        price: 0, extraDayPrice: true, stayOnly: true },
-  { name: 'Meals · 27–29 Nov',            price: window.__FOOD_PRICE||3600, hasSub: true, stayOnly: true },
-  { name: 'Ayurvedic Massage',            price: 1500, stayOnly: true },
-  { name: 'Scooter Rental · 4 Days',      price: 2600, stayOnly: true },
+  { name: 'Arrive Early · 25 Nov',        price: 0, extraDayPrice: true, stayOnly: true },
+  { name: 'Meals · 26–28 Nov',            price: window.__FOOD_PRICE||4000, hasSub: true, stayOnly: true },
+  { name: 'Ayurvedic Massage',            price: 1700, stayOnly: true },
+  { name: 'Scooter Rental · 4 Days',      price: 3100, stayOnly: true },
   // Tribal Lunch is a sub-option of Meals — free, day must be chosen
-  { name: 'Tribal Lunch · Included',      price: 0, mealsOnly: true, stayOnly: true, days: ['27 Nov','28 Nov','29 Nov'] },
+  { name: 'Tribal Lunch · Included',      price: 0, mealsOnly: true, stayOnly: true, days: ['26 Nov','27 Nov','28 Nov'] },
   // Festival-pass-only meals (price set dynamically by pass type)
   { name: 'Meals',                         price: 0, festivalOnly: true },
 ];
@@ -6541,7 +6589,7 @@ function _showAddonPicker(ref, idx, currentName, onSaveMultiple) {
   const mealsAlreadyBooked = existingGuestAddons.split('|').some(p => p.includes('Meals') || p.includes('6 Meals'));
   const isFestivalOnlyDrawer = _dcVenue === 'Festival Access';
   // For festival passes, derive meals price from pass type
-  const _festivalMealsPrice = _dcRoomType === 'Full Festival Pass' ? 4500 : _dcRoomType === 'Weekend Pass' ? 3000 : 1500;
+  const _festivalMealsPrice = _dcRoomType === 'Full Festival Pass' ? 5100 : _dcRoomType === 'Weekend Pass' ? 3400 : 1700;
   // mealsOnly items: only show when meals is already booked OR being selected now
   const available = ADDON_CATALOG.filter(a => {
     if (a.mealsOnly) return false;

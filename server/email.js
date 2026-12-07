@@ -37,7 +37,7 @@ try {
   }).catch(() => {});
   sharp(path.join(__dirname, '..', 'Home Page Images', '1.jpg'))
     .resize(600).jpeg({ quality: 82 }).toBuffer().then(buf => {
-      HERO_IMG_TAG = '<img src="data:image/jpeg;base64,' + buf.toString('base64') + '" width="600" alt="Moon Festival 2026" style="display:block;width:100%;max-width:600px;height:auto;"/>';
+      HERO_IMG_TAG = '<img src="data:image/jpeg;base64,' + buf.toString('base64') + '" width="600" alt="Moon Festival 2027" style="display:block;width:100%;max-width:600px;height:auto;"/>';
     }).catch(() => {});
 } catch (_) {}
 
@@ -119,7 +119,7 @@ function moonFamScheduleHtml(booking) {
   const listBlock = (title, body) => {
     let rows = "";
     body.split("; ").filter(Boolean).forEach(function(it) {
-      // "Name (27 Nov 09:00 – 10:00 AM)"
+      // "Name (26 Nov 09:00 – 10:00 AM)"
       const m = it.match(/^(.*) \((\d{1,2} \w{3}) (.*)\)$/);
       const name = m ? m[1] : it;
       const when = m ? m[3] + " · " + m[2] : "";
@@ -130,7 +130,7 @@ function moonFamScheduleHtml(booking) {
   };
   const dayBlock = (days) => head + "<p style=\"" + SEC + "\">Your Days</p><table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">"
     + "<tr><td style=\"" + LBL + "\">Full day</td></tr>"
-    + "<tr><td style=\"" + VAL0 + "\">" + esc(days || "27 – 29 Nov 2026") + "</td></tr>"
+    + "<tr><td style=\"" + VAL0 + "\">" + esc(days || "26 – 28 Nov 2027") + "</td></tr>"
     + "<tr><td style=\"" + VAL0 + "\">Includes all workshops and gigs on these days.</td></tr>"
     + tail;
   let html = "";
@@ -167,8 +167,8 @@ async function sendConfirmation({ booking, guests }) {
               +  (i < guests.length - 1 ? '<tr><td style="padding:8px 0 0;"><div style="height:1px;background:' + C.border + ';"></div></td></tr>' : '');
   });
 
-  // Dynamic arrival date from booking, fallback to 27 Nov
-  const arrivalDate = booking.arrival_date === '26 Nov' ? '26th November 2026' : '27th November 2026';
+  // Dynamic arrival date from booking, fallback to 26 Nov
+  const arrivalDate = booking.arrival_date === '25 Nov' ? '25th November 2027' : '26th November 2027';
 
   // Parse add-ons (exclude the extra day entry — that's reflected in arrival date already)
   const addonItems = booking.addons
@@ -205,7 +205,7 @@ async function sendConfirmation({ booking, guests }) {
 
   const html = '<!DOCTYPE html><html><head>'
     + '<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>'
-    + '<title>Moon Festival 2026 — Booking Confirmed</title>'
+    + '<title>Moon Festival 2027 — Booking Confirmed</title>'
     + '<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>'
     + '<style>@import url(\'https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap\');'
     + '@media only screen and (max-width:480px){'
@@ -236,14 +236,14 @@ async function sendConfirmation({ booking, guests }) {
 
     // ── HEADER — alien PNG (data URI) + event identity ────────────────────
     + '<tr><td style="padding:52px 52px 44px;text-align:left;border-bottom:1px solid ' + C.border + ';">'
-    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';line-height:1.2;">MOON 2026</p>'
-    + '<p style="margin:10px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';line-height:1.2;">MOON 2027</p>'
+    + '<p style="margin:10px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
     + '</td></tr>'
 
     // ── GREETING ──────────────────────────────────────────────────────────
     + '<tr><td style="padding:44px 52px 0;">'
     + '<p style="margin:0 0 24px;font-family:' + OPEN + ';font-size:14px;font-weight:300;letter-spacing:0.08em;color:' + C.sub + ';">Dear <strong style="font-weight:600;color:' + C.text + ';">' + firstName + '</strong>,</p>'
-    + '<p style="margin:0 0 16px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.5;color:' + C.sub + ';">We are so thrilled to have you with us at <strong style="font-weight:600;color:' + C.text + ';">Moon Festival 2026</strong>. You are now part of a <strong style="font-weight:600;color:' + C.text + ';">beautiful community</strong> coming together in <strong style="font-weight:600;color:' + C.text + ';">love, music, healing, art, fitness, movement, stillness and magic</strong> — this is going to be something truly extraordinary.</p>'
+    + '<p style="margin:0 0 16px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.5;color:' + C.sub + ';">We are so thrilled to have you with us at <strong style="font-weight:600;color:' + C.text + ';">Moon Festival 2027</strong>. You are now part of a <strong style="font-weight:600;color:' + C.text + ';">beautiful community</strong> coming together in <strong style="font-weight:600;color:' + C.text + ';">love, music, healing, art, fitness, movement, stillness and magic</strong> — this is going to be something truly extraordinary.</p>'
     + ''
     + '<a href="' + SITE_URL + '/my-booking.html?ref=' + booking.booking_ref + '" style="display:inline-block;font-family:' + OPEN + ';font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#ffffff;background:' + C.terra + ';text-decoration:none;padding:14px 28px;border-radius:2px;">View Your Booking</a>'
     + '</td></tr>'
@@ -281,9 +281,9 @@ async function sendConfirmation({ booking, guests }) {
     + '<tr><td style="' + LBL + '">Check-In</td></tr>'
     + '<tr><td style="' + VAL + '">2:30 PM onwards</td></tr>'
     + '<tr><td style="' + LBL + '">Opening Ceremony</td></tr>'
-    + '<tr><td style="' + VAL + '">26th November, 7:00 PM</td></tr>'
+    + '<tr><td style="' + VAL + '">25th November, 7:00 PM</td></tr>'
     + '<tr><td style="' + LBL + '">Check-Out</td></tr>'
-    + '<tr><td style="' + VAL0 + '">30th November 2026, 11:00 AM</td></tr>'
+    + '<tr><td style="' + VAL0 + '">29th November 2027, 11:00 AM</td></tr>'
     + '</table>'
     + '</td></tr>')
 
@@ -292,7 +292,7 @@ async function sendConfirmation({ booking, guests }) {
     // ── STAY CONNECTED ────────────────────────────────────────────────────
     + '<tr><td class="mob-pad" style="padding:32px 52px 0;">'
     + '<p style="' + SEC + '">Stay Connected</p>'
-    + '<p style="margin:0 0 22px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.5;color:' + C.sub + ';">The <strong style="font-weight:600;color:' + C.text + ';">2026 Facilitators &amp; Workshop Schedule</strong> will be announced on <strong style="font-weight:600;color:' + C.text + ';">Instagram</strong> — follow us for updates. We will also add you to our <strong style="font-weight:600;color:' + C.text + ';">WhatsApp group</strong> <strong style="font-weight:600;color:' + C.text + ';">closer to the date</strong> with everything you need for arrival.</p>'
+    + '<p style="margin:0 0 22px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.5;color:' + C.sub + ';">The <strong style="font-weight:600;color:' + C.text + ';">2027 Facilitators &amp; Workshop Schedule</strong> will be announced on <strong style="font-weight:600;color:' + C.text + ';">Instagram</strong> — follow us for updates. We will also add you to our <strong style="font-weight:600;color:' + C.text + ';">WhatsApp group</strong> <strong style="font-weight:600;color:' + C.text + ';">closer to the date</strong> with everything you need for arrival.</p>'
     + '<a href="' + IG_URL + '" style="display:inline-block;font-family:' + OPEN + ';font-size:10px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:' + C.terra + ';text-decoration:none;border-bottom:1px solid ' + C.terra + ';padding-bottom:2px;">@moon.holisticfestival</a>'
     + '</td></tr>'
 
@@ -388,7 +388,7 @@ async function sendConfirmation({ booking, guests }) {
     + '<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">'
     + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;width:38%;">Venue</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + booking.venue + '</td></tr>'
     + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;">Room</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + booking.room_type + '</td></tr>'
-    + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;">Arrival</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + (booking.arrival_date === '26 Nov' ? '26 Nov 2026' : '27 Nov 2026') + '</td></tr>'
+    + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;">Arrival</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + (booking.arrival_date === '25 Nov' ? '25 Nov 2027' : '26 Nov 2027') + '</td></tr>'
     + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;">Guests</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + booking.guest_count + '</td></tr>'
     + '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;">Payment</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + (paymentLabel[booking.payment_method] || (booking.payment_method || '—').toUpperCase()) + ' &nbsp;·&nbsp; <span style="color:' + (isPending ? '#e67e22' : '#27ae60') + ';font-weight:600;">' + (statusLabel[booking.status] || booking.status || '—') + '</span></td></tr>'
     + (booking.addons ? '<tr><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#a89080;vertical-align:top;">Add-ons</td><td style="padding:7px 0;border-bottom:1px solid #e8dfd5;font-size:14px;color:#6b4f38;">' + booking.addons.split('|').map(a => '<span style="display:block;padding:3px 0;">' + a.slice(a.indexOf(':') + 1).trim() + '</span>').join('') + '</td></tr>' : '')
@@ -516,7 +516,7 @@ async function sendModificationEmail({ booking, guests, oldVenue, oldRoomType, o
 
   const html = '<!DOCTYPE html><html><head>'
     + '<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>'
-    + '<title>Booking Updated — Moon Festival 2026</title>'
+    + '<title>Booking Updated — Moon Festival 2027</title>'
     + '</head>'
     + `<body style="margin:0;padding:0;background:${C.bg};">`
     + `<div style="max-width:600px;margin:0 auto;padding:32px 16px;">`
@@ -525,7 +525,7 @@ async function sendModificationEmail({ booking, guests, oldVenue, oldRoomType, o
     + `<tr><td style="padding:32px 52px 24px;border-bottom:1px solid ${C.border};">`
     + `<p style="margin:0 0 4px;font-family:${OPEN};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${C.terra};">Booking Updated</p>`
     + `<p style="margin:0 0 2px;font-family:${OPEN};font-size:22px;font-weight:700;color:${C.gold};">${booking.booking_ref}</p>`
-    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2026 &nbsp;·&nbsp; 27–30 Nov &nbsp;·&nbsp; South Goa</p>`
+    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2027 &nbsp;·&nbsp; 26–29 Nov &nbsp;·&nbsp; South Goa</p>`
     + '</td></tr>'
     // Greeting
     + `<tr><td style="padding:28px 52px 0;"><p style="margin:0;font-family:${OPEN};font-size:15px;color:${C.text};line-height:1.7;">Hi ${firstName},</p>`
@@ -576,7 +576,7 @@ async function sendPaymentPendingEmail({ booking, guests, paymentLink, amountWit
 
   const html = '<!DOCTYPE html><html><head>'
     + '<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>'
-    + '<title>Complete Your Payment — Moon Festival 2026</title>'
+    + '<title>Complete Your Payment — Moon Festival 2027</title>'
     + '</head>'
     + `<body style="margin:0;padding:0;background:${C.bg};">`
     + `<div style="max-width:600px;margin:0 auto;padding:32px 16px;">`
@@ -585,11 +585,11 @@ async function sendPaymentPendingEmail({ booking, guests, paymentLink, amountWit
     + `<tr><td style="padding:32px 52px 24px;border-bottom:1px solid ${C.border};">`
     + `<p style="margin:0 0 4px;font-family:${OPEN};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${C.terra};">Complete Your Payment</p>`
     + `<p style="margin:0 0 2px;font-family:${OPEN};font-size:22px;font-weight:700;color:${C.gold};">${booking.booking_ref}</p>`
-    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2026 &nbsp;·&nbsp; 27–30 Nov &nbsp;·&nbsp; South Goa</p>`
+    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2027 &nbsp;·&nbsp; 26–29 Nov &nbsp;·&nbsp; South Goa</p>`
     + '</td></tr>'
     + `<tr><td style="padding:28px 52px 0;">`
     + `<p style="margin:0;font-family:${OPEN};font-size:15px;color:${C.text};line-height:1.7;">Hi ${firstName},</p>`
-    + `<p style="margin:12px 0 0;font-family:${OPEN};font-size:13px;color:${C.sub};line-height:1.7;">Your spot at Moon Festival 2026 is reserved. Please complete your payment to confirm your booking.</p>`
+    + `<p style="margin:12px 0 0;font-family:${OPEN};font-size:13px;color:${C.sub};line-height:1.7;">Your spot at Moon Festival 2027 is reserved. Please complete your payment to confirm your booking.</p>`
     + '</td></tr>'
     + `<tr><td style="padding:24px 52px 0;">`
     + `<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${C.border};">`
@@ -642,7 +642,7 @@ async function sendSplitPaymentEmail({ booking, guests, part1, part2, total, lin
     + `<tr><td style="padding:32px 52px 24px;border-bottom:1px solid ${C.border};">`
     + `<p style="margin:0 0 4px;font-family:${OPEN};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${C.terra};">Payment — Two Parts</p>`
     + `<p style="margin:0 0 2px;font-family:${OPEN};font-size:22px;font-weight:700;color:${C.gold};">${booking.booking_ref}</p>`
-    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};">Moon Festival 2026 &nbsp;·&nbsp; 27–30 Nov &nbsp;·&nbsp; South Goa</p>`
+    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};">Moon Festival 2027 &nbsp;·&nbsp; 26–29 Nov &nbsp;·&nbsp; South Goa</p>`
     + '</td></tr>'
     + `<tr><td style="padding:28px 52px 0;">`
     + `<p style="margin:0;font-family:${OPEN};font-size:15px;color:${C.text};">Hi ${firstName},</p>`
@@ -677,7 +677,7 @@ async function sendSplitPaymentEmail({ booking, guests, part1, part2, total, lin
   await sendEmail({
     from: FROM,
     to, bcc: ADMIN_BCC,
-    subject: `${booking.booking_ref} · Payment in Two Parts · Moon Festival 2026`,
+    subject: `${booking.booking_ref} · Payment in Two Parts · Moon Festival 2027`,
     html,
   });
   console.log('[email] Split payment email sent for', booking.booking_ref);
@@ -713,7 +713,7 @@ async function sendAddonPaymentEmail({ booking, guests, addonLines, addonTotal, 
 
   const html = '<!DOCTYPE html><html><head>'
     + '<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>'
-    + '<title>Add-ons Payment — Moon Festival 2026</title>'
+    + '<title>Add-ons Payment — Moon Festival 2027</title>'
     + '</head>'
     + `<body style="margin:0;padding:0;background:${C.bg};">`
     + `<div style="max-width:560px;margin:0 auto;padding:32px 16px;">`
@@ -722,7 +722,7 @@ async function sendAddonPaymentEmail({ booking, guests, addonLines, addonTotal, 
     + `<tr><td style="padding:32px 48px 24px;border-bottom:1px solid ${C.border};">`
     + `<p style="margin:0 0 4px;font-family:${OPEN};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${C.terra};">Booking Updated</p>`
     + `<p style="margin:0 0 2px;font-family:${OPEN};font-size:22px;font-weight:700;color:${C.gold};">${booking.booking_ref}</p>`
-    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2026 &nbsp;·&nbsp; 27–30 Nov &nbsp;·&nbsp; South Goa</p>`
+    + `<p style="margin:0;font-family:${OPEN};font-size:12px;color:${C.muted};letter-spacing:0.06em;">Moon Festival 2027 &nbsp;·&nbsp; 26–29 Nov &nbsp;·&nbsp; South Goa</p>`
     + '</td></tr>'
     + `<tr><td style="padding:28px 48px 0;">`
     + `<p style="margin:0 0 6px;font-family:${OPEN};font-size:15px;color:${C.text};">Hi ${firstName},</p>`
@@ -857,8 +857,8 @@ async function sendUpiPendingGuest({ booking, guests }) {
     + '<table width="100%" cellpadding="0" cellspacing="0">'
     // Header
     + '<tr><td style="padding:44px 52px 36px;border-bottom:1px solid ' + C.border + ';">'
-    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2026</p>'
-    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2027</p>'
+    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
     + '</td></tr>'
     // Body
     + '<tr><td style="padding:40px 52px 0;">'
@@ -934,13 +934,13 @@ async function sendApplicationReceived({ applicantName, applicantEmail, formLabe
     + '<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:' + C.bg + ';border:1px solid ' + C.border + ';">'
     // Header
     + '<tr><td style="padding:44px 52px 36px;border-bottom:1px solid ' + C.border + ';">'
-    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2026</p>'
-    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2027</p>'
+    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
     + '</td></tr>'
     // Body
     + '<tr><td style="padding:40px 52px 0;">'
     + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:14px;font-weight:300;color:' + C.sub + ';">Dear <strong style="font-weight:600;color:' + C.text + ';">' + firstName + '</strong>,</p>'
-    + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">We\'ve received your <strong style="font-weight:600;color:' + C.text + ';">' + formLabel + '</strong> for Moon Festival 2026. We review all applications personally and will be in touch once we\'ve had a chance to go through yours.</p>'
+    + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">We\'ve received your <strong style="font-weight:600;color:' + C.text + ';">' + formLabel + '</strong> for Moon Festival 2027. We review all applications personally and will be in touch once we\'ve had a chance to go through yours.</p>'
     + '<p style="margin:0 0 0;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">Thank you for wanting to be part of this.</p>'
     + '</td></tr>'
     // Divider
@@ -968,7 +968,7 @@ async function sendApplicationReceived({ applicantName, applicantEmail, formLabe
   await sendEmail({
     from: FROM,
     to: applicantEmail,
-    subject: formLabel + ' · Received · Moon Festival 2026 🌙',
+    subject: formLabel + ' · Received · Moon Festival 2027 🌙',
     html,
   });
   console.log('[email] Application received sent to', applicantEmail);
@@ -987,13 +987,13 @@ async function sendApplicationAccepted({ applicantName, applicantEmail, formLabe
     + '<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:' + C.bg + ';border:1px solid ' + C.border + ';">'
     // Header
     + '<tr><td style="padding:44px 52px 36px;border-bottom:1px solid ' + C.border + ';">'
-    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2026</p>'
-    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2027</p>'
+    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
     + '</td></tr>'
     // Body
     + '<tr><td style="padding:40px 52px 0;">'
     + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:14px;font-weight:300;color:' + C.sub + ';">Dear <strong style="font-weight:600;color:' + C.text + ';">' + firstName + '</strong>,</p>'
-    + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">We\'re delighted to tell you — your <strong style="font-weight:600;color:' + C.text + ';">' + formLabel + '</strong> has been <strong style="font-weight:600;color:' + C.gold + ';">accepted</strong> for Moon Festival 2026.</p>'
+    + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">We\'re delighted to tell you — your <strong style="font-weight:600;color:' + C.text + ';">' + formLabel + '</strong> has been <strong style="font-weight:600;color:' + C.gold + ';">accepted</strong> for Moon Festival 2027.</p>'
     + '<p style="margin:0 0 0;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">We\'ll be in touch shortly with everything you need to know before the festival. We can\'t wait to create this with you.</p>'
     + '</td></tr>'
     // Divider
@@ -1021,7 +1021,7 @@ async function sendApplicationAccepted({ applicantName, applicantEmail, formLabe
   await sendEmail({
     from: FROM,
     to: applicantEmail,
-    subject: formLabel + ' · You\'re in · Moon Festival 2026 🌙',
+    subject: formLabel + ' · You\'re in · Moon Festival 2027 🌙',
     html,
   });
   console.log('[email] Application accepted sent to', applicantEmail);
@@ -1247,14 +1247,14 @@ async function sendQuote({ booking, guests }) {
 
     // Header
     + '<tr><td style="padding:44px 52px 36px;border-bottom:1px solid ' + C.border + ';">'
-    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2026</p>'
-    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+    + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + C.text + ';">MOON 2027</p>'
+    + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + C.muted + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
     + '</td></tr>'
 
     // Greeting + intent
     + '<tr><td style="padding:40px 52px 0;">'
     + '<p style="margin:0 0 20px;font-family:' + OPEN + ';font-size:14px;font-weight:300;color:' + C.sub + ';">Dear <strong style="font-weight:600;color:' + C.text + ';">' + firstName + '</strong>,</p>'
-    + '<p style="margin:0 0 10px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">Here is your booking summary for <strong style="font-weight:600;color:' + C.text + ';">Moon Festival 2026</strong>. Once we receive your payment, we\'ll send you a confirmation.</p>'
+    + '<p style="margin:0 0 10px;font-family:' + OPEN + ';font-size:15px;font-weight:300;line-height:1.6;color:' + C.sub + ';">Here is your booking summary for <strong style="font-weight:600;color:' + C.text + ';">Moon Festival 2027</strong>. Once we receive your payment, we\'ll send you a confirmation.</p>'
     + '</td></tr>'
 
     // Booking ref
@@ -1333,7 +1333,7 @@ async function sendQuote({ booking, guests }) {
     await sendEmail({
       from: FROM,
       to: toEmail,
-      subject: booking.booking_ref + ' · Moon 2026 — Payment details for your booking',
+      subject: booking.booking_ref + ' · Moon 2027 — Payment details for your booking',
       html,
     });
     console.log('[email] Quote sent to', toEmail, 'for', booking.booking_ref);
@@ -1382,7 +1382,7 @@ async function sendAddonQuoteEmail({ booking, guests, addedItems }) {
     + '<tr><td style="padding:32px 48px 24px;border-bottom:1px solid ' + C.border + ';">'
     + '<p style="margin:0 0 4px;font-family:' + OPEN + ';font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:' + C.terra + ';">Booking Updated</p>'
     + '<p style="margin:0 0 2px;font-family:' + OPEN + ';font-size:22px;font-weight:700;color:' + C.gold + ';">' + booking.booking_ref + '</p>'
-    + '<p style="margin:0;font-family:' + OPEN + ';font-size:12px;color:' + C.muted + ';letter-spacing:0.06em;">Moon Festival 2026 &nbsp;·&nbsp; 27–30 Nov &nbsp;·&nbsp; South Goa</p>'
+    + '<p style="margin:0;font-family:' + OPEN + ';font-size:12px;color:' + C.muted + ';letter-spacing:0.06em;">Moon Festival 2027 &nbsp;·&nbsp; 26–29 Nov &nbsp;·&nbsp; South Goa</p>'
     + '</td></tr>'
 
     // Message
@@ -1423,7 +1423,7 @@ async function sendAddonQuoteEmail({ booking, guests, addedItems }) {
     from: FROM,
     to: toEmail,
     bcc: ADMIN_BCC,
-    subject: booking.booking_ref + ' · Add-on Added · Moon Festival 2026',
+    subject: booking.booking_ref + ' · Add-on Added · Moon Festival 2027',
     html,
   });
   console.log('[email] Addon quote sent to', toEmail, 'for', booking.booking_ref);
@@ -1440,9 +1440,9 @@ async function sendInvoiceEmail({ booking, guests }) {
   await sendEmail({
     from: FROM,
     to: primary.email,
-    subject: 'Your Invoice — Moon Festival 2026 (' + booking.booking_ref + ')',
+    subject: 'Your Invoice — Moon Festival 2027 (' + booking.booking_ref + ')',
     html: '<p style="font-family:Arial,sans-serif;font-size:15px;">Hi ' + (primary.full_name || 'there') + ',</p>'
-      + '<p style="font-family:Arial,sans-serif;font-size:15px;">Please find your invoice for Moon Festival 2026 attached.</p>'
+      + '<p style="font-family:Arial,sans-serif;font-size:15px;">Please find your invoice for Moon Festival 2027 attached.</p>'
       + '<p style="font-family:Arial,sans-serif;font-size:15px;">Booking ref: <strong>' + booking.booking_ref + '</strong></p>'
       + '<p style="font-family:Arial,sans-serif;font-size:13px;color:#888;">Moon Festival Team</p>',
     attachments: [{

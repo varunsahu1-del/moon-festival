@@ -174,10 +174,27 @@ try { db.exec(`ALTER TABLE applications ADD COLUMN accept_email_status TEXT`); }
 try { db.exec(`ALTER TABLE applications ADD COLUMN accept_email_error TEXT`); } catch(_) {}
 try { db.exec(`ALTER TABLE applications ADD COLUMN accept_email_at DATETIME`); } catch(_) {}
 
+// Moon 2026 used MF-0001 to MF-0236. 2027 bookings continue after that so no number repeats.
+const LAST_2026_REF = 236;
+
 function nextRef() {
   const row = db.prepare("SELECT MAX(CAST(SUBSTR(booking_ref,4) AS INTEGER)) as m FROM bookings WHERE booking_ref LIKE 'MF-%'").get();
-  return 'MF-' + String((row.m || 0) + 1).padStart(4, '0');
+  return 'MF-' + String(Math.max(row.m || 0, LAST_2026_REF) + 1).padStart(4, '0');
 }
+
+// Guests whose 2026 payment carries forward to the next festival (filled by "Start Moon 2027")
+db.exec(`CREATE TABLE IF NOT EXISTS carry_forwards (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  from_ref TEXT NOT NULL,
+  guest_name TEXT,
+  whatsapp TEXT,
+  email TEXT,
+  city TEXT,
+  credit_incl_gst INTEGER NOT NULL DEFAULT 0,
+  note TEXT,
+  used_on_ref TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+)`);
 
 // Fold the WAL sidecar into the main .db file. TRUNCATE resets the WAL after.
 function checkpoint() {

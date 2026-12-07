@@ -109,8 +109,8 @@ router.post('/submit', upload.any(), async (req, res) => {
       + '<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:' + BG + ';border:1px solid ' + BORDER + ';">'
       // Header
       + '<tr><td style="padding:44px 52px 36px;border-bottom:1px solid ' + BORDER + ';">'
-      + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + TEXT + ';">MOON 2026</p>'
-      + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + MUTED + ';">27 – 30 Nov 2026 &nbsp;|&nbsp; South Goa</p>'
+      + '<p style="margin:0 0 3px;font-family:' + OPEN + ';font-size:28px;font-weight:700;letter-spacing:0.1em;color:' + TEXT + ';">MOON 2027</p>'
+      + '<p style="margin:8px 0 0;font-family:' + OPEN + ';font-size:9px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:' + MUTED + ';">26 – 29 Nov 2027 &nbsp;|&nbsp; South Goa</p>'
       + '</td></tr>'
       // Applicant summary
       + '<tr><td style="padding:36px 52px 28px;">'
@@ -132,7 +132,7 @@ router.post('/submit', upload.any(), async (req, res) => {
       + '</td></tr>'
       // Footer
       + '<tr><td style="padding:24px 0;text-align:center;border-top:1px solid ' + BORDER + ';">'
-      + '<p style="margin:0;font-family:' + OPEN + ';font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:' + MUTED + ';">Moon Festival 2026 &nbsp;·&nbsp; Goa, India</p>'
+      + '<p style="margin:0;font-family:' + OPEN + ';font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:' + MUTED + ';">Moon Festival 2027 &nbsp;·&nbsp; Goa, India</p>'
       + '</td></tr>'
       + '</table></td></tr></table></body></html>';
 
@@ -167,7 +167,7 @@ router.post('/submit', upload.any(), async (req, res) => {
         from:    'Moon Festival <bookings@moonfestival.in>',
         to:      PARTICIPATE_EMAIL,
         replyTo: applicantEmail || undefined,
-        subject: `${applicantName} · ${formLabel}${subjectTag} · Moon Festival 2026`,
+        subject: `${applicantName} · ${formLabel}${subjectTag} · Moon Festival 2027`,
         html,
         attachments: attachments.map(a => ({ filename: a.filename, content: a.content })),
       });

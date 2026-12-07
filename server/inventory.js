@@ -103,76 +103,76 @@ const ROOM_LABELS = {
 
 // Per-person base prices (excl. GST) — 3 phases + extra day add-on
 // earlyBird → phase1 → phase2
-// extraDay = optional 26 Nov early check-in add-on (per person)
+// extraDay = optional 25 Nov early check-in add-on (per person)
 // food add-on is flat ₹3000/day (brunch + dinner), handled client-side
 const PRICING = {
   'Bhakti Kutir': {
-    'Double Sharing': { earlyBird: 34500, phase2: 34500, phase3: 36000, phase4: 42500, extraDay: 2500 },
-    'Triple Sharing': { earlyBird: 29500, phase2: 29500, phase3: 30500, phase4: 32100, extraDay: 1500 },
-    'Private Room':    { earlyBird: 46500, phase2: 48000, phase3: 48500, phase4: 51000, extraDay: 3000 },
-    '4 Bed Dorm':     { earlyBird: 25500, phase2: 25500, phase3: 26500, phase4: 26900, extraDay: 800  },
+    'Double Sharing': { earlyBird: 38000, phase2: 38000, phase3: 39600, phase4: 41700, extraDay: 2500 },
+    'Triple Sharing': { earlyBird: 32500, phase2: 32500, phase3: 33600, phase4: 37400, extraDay: 1500 },
+    'Private Room':    { earlyBird: 51200, phase2: 52800, phase3: 53400, phase4: 56100, extraDay: 3000 },
+    '4 Bed Dorm':     { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
     // Same dorm under its current name. Inventory and tickets.html use "4 Bed Mixed Dorm";
     // without this entry the server skipped its price check for the room.
-    '4 Bed Mixed Dorm': { earlyBird: 25500, phase2: 25500, phase3: 26500, phase4: 26900, extraDay: 800  },
-    '6 Bed Dorm':     { earlyBird: 24000, phase2: 24000, phase3: 27000, phase4: 27000, extraDay: 700  },
+    '4 Bed Mixed Dorm': { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    '6 Bed Dorm':     { earlyBird: 26400, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700  },
     // 4 sharing room: same prices as the 4 Bed Dorm.
-    'Room for 4':     { earlyBird: 25500, phase2: 25500, phase3: 26500, phase4: 26900, extraDay: 800  },
+    'Room for 4':     { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
   },
   'Marron · Sea View': {
-    'Double Sharing': { earlyBird: 49900, phase2: 51400, phase3: 51400, phase4: 51400, extraDay: 4500 },
-    'Triple Sharing': { earlyBird: 39900, phase2: 41400, phase3: 41400, phase4: 41400, extraDay: 3000 },
-    'Private Room':   { earlyBird: 71900, phase2: 73400, phase3: 73400, phase4: 73400, extraDay: 8500 },
+    'Double Sharing': { earlyBird: 54900, phase2: 56500, phase3: 56500, phase4: 59800, extraDay: 4500 },
+    'Triple Sharing': { earlyBird: 43900, phase2: 45500, phase3: 45500, phase4: 48800, extraDay: 3000 },
+    'Private Room':   { earlyBird: 79100, phase2: 80700, phase3: 80700, phase4: 84000, extraDay: 8500 },
   },
   'Marron · Garden': {
-    'Double Sharing': { earlyBird: 39500, phase2: 41000, phase3: 41000, phase4: 41000, extraDay: 3500 },
-    'Triple Sharing': { earlyBird: 32500, phase2: 34000, phase3: 34000, phase4: 34000, extraDay: 2500 },
-    'Private Room':   { earlyBird: 54900, phase2: 56400, phase3: 56400, phase4: 56400, extraDay: 6500 },
+    'Double Sharing': { earlyBird: 43500, phase2: 45100, phase3: 45100, phase4: 48400, extraDay: 3500 },
+    'Triple Sharing': { earlyBird: 35800, phase2: 37400, phase3: 37400, phase4: 40700, extraDay: 2500 },
+    'Private Room':   { earlyBird: 60400, phase2: 62000, phase3: 62000, phase4: 65300, extraDay: 6500 },
   },
   'Destiny': {
-    'Double Sharing': { earlyBird: 55000, phase2: 56500, phase3: 56500, phase4: 59400, extraDay: 7000  },
-    'Private Room':   { earlyBird: 81900, phase2: 83400, phase3: 83400, phase4: 87700, extraDay: 12000 },
+    'Double Sharing': { earlyBird: 60500, phase2: 62200, phase3: 62200, phase4: 65500, extraDay: 7000  },
+    'Private Room':   { earlyBird: 90100, phase2: 91700, phase3: 91700, phase4: 95000, extraDay: 12000 },
   },
   'Ourem Palace': {
-    'Double Sharing': { earlyBird: 44500, phase2: 40000, phase3: 40500, phase4: 42600, extraDay: 3500 },
-    'Triple Sharing': { earlyBird: 36000, phase2: 37500, phase3: 39000, phase4: 39000, extraDay: 2100 },
-    'Private Room':   { earlyBird: 58900, phase2: 55000, phase3: 56500, phase4: 56500, extraDay: 6000 },
+    'Double Sharing': { earlyBird: 44000, phase2: 44000, phase3: 44600, phase4: 47900, extraDay: 3500 },
+    'Triple Sharing': { earlyBird: 39600, phase2: 41300, phase3: 42900, phase4: 44600, extraDay: 2100 },
+    'Private Room':   { earlyBird: 60500, phase2: 60500, phase3: 62200, phase4: 65500, extraDay: 6000 },
   },
   'Teraria': {
-    'Double Sharing': { earlyBird: 32000, phase2: 33500, phase3: 34000, phase4: 35800, extraDay: 3000 },
-    'Triple Sharing': { earlyBird: 29500, phase2: 31000, phase3: 32500, phase4: 32500, extraDay: 1500 },
-    'Private Room':   { earlyBird: 45100, phase2: 46600, phase3: 47000, phase4: 49400, extraDay: 4500 },
+    'Double Sharing': { earlyBird: 35200, phase2: 36900, phase3: 37400, phase4: 39400, extraDay: 3300 },
+    'Triple Sharing': { earlyBird: 32500, phase2: 34100, phase3: 35800, phase4: 35800, extraDay: 1700 },
+    'Private Room':   { earlyBird: 49600, phase2: 51300, phase3: 51700, phase4: 54300, extraDay: 5000 },
   },
   'La La Land Chalets': {
-    'Double Sharing': { earlyBird: 39750, phase2: 39750, phase3: 39750, phase4: 41900, extraDay: 3000 },
-    'Private Room':   { earlyBird: 49900, phase2: 49900, phase3: 49900, phase4: 52400, extraDay: 5000 },
+    'Double Sharing': { earlyBird: 47900, phase2: 49500, phase3: 43700, phase4: 52800, extraDay: 3000 },
+    'Private Room':   { earlyBird: 62600, phase2: 64200, phase3: 54900, phase4: 67500, extraDay: 5000 },
   },
   'La La Land Cottages': {
-    'Double Sharing': { earlyBird: 42000, phase2: 42000, phase3: 42000, phase4: 44100, extraDay: 3250 },
-    'Private Room':   { earlyBird: 54400, phase2: 54400, phase3: 54400, phase4: 56700, extraDay: 6500 },
+    'Double Sharing': { earlyBird: 50300, phase2: 52000, phase3: 46200, phase4: 55300, extraDay: 3300 },
+    'Private Room':   { earlyBird: 67500, phase2: 69200, phase3: 59800, phase4: 72500, extraDay: 6500 },
   },
   'La Rocha · Sea View': {
-    'Private Room':   { earlyBird: 69900, phase2: 69900, phase3: 69900, phase4: 69900, extraDay: 7000 },
+    'Private Room':   { earlyBird: 76900, phase2: 76900, phase3: 76900, phase4: 76900, extraDay: 7700 },
   },
   'La Rocha · Upper Sea View': {
-    'Double Sharing': { earlyBird: 51500, phase2: 51500, phase3: 51500, phase4: 51500, extraDay: 3500 },
-    'Private Room':   { earlyBird: 67900, phase2: 67900, phase3: 67900, phase4: 67900, extraDay: 6000 },
+    'Double Sharing': { earlyBird: 56700, phase2: 56700, phase3: 56700, phase4: 56700, extraDay: 3900 },
+    'Private Room':   { earlyBird: 74700, phase2: 74700, phase3: 74700, phase4: 74700, extraDay: 6600 },
   },
   'La Rocha · Deluxe': {
-    'Double Sharing': { earlyBird: 51000, phase2: 51000, phase3: 51000, phase4: 51000, extraDay: 3000 },
-    'Private Room':   { earlyBird: 81000, phase2: 81000, phase3: 81000, phase4: 81000, extraDay: 6000 },
+    'Double Sharing': { earlyBird: 56100, phase2: 56100, phase3: 56100, phase4: 56100, extraDay: 3300 },
+    'Private Room':   { earlyBird: 89100, phase2: 89100, phase3: 89100, phase4: 89100, extraDay: 6600 },
   },
   'Festival Access': {
-    'Full Festival Pass':         { flat: 21000, extraDay: 0 },
-    'Weekend Pass':               { flat: 14500, extraDay: 0 },
-    'Single Day Pass':            { flat: 7500,  extraDay: 0 },
-    'Luna Viajera – Latin Fusion Band':  { flat: 1000, extraDay: 0 },
-    'Martin – Ecstatic Ceremony':        { flat: 1000, extraDay: 0 },
-    'Chris Fitchew – The Elevate Show':  { flat: 1000, extraDay: 0 },
-    'Bageecha – Hindi Film Retro Band':  { flat: 1000, extraDay: 0 },
-    'Annida – Ecstatic Ceremony':        { flat: 1000, extraDay: 0 },
-    'Kaprila – Moon Choir':              { flat: 1000, extraDay: 0 },
-    'Aditya – Afro Drum Circle':         { flat: 1000, extraDay: 0 },
-    'Chris Fitchew – Moon Olympics':     { flat: 1000, extraDay: 0 },
+    'Full Festival Pass':         { flat: 23100, extraDay: 0 },
+    'Weekend Pass':               { flat: 16000, extraDay: 0 },
+    'Single Day Pass':            { flat: 8300,  extraDay: 0 },
+    'Luna Viajera – Latin Fusion Band':  { flat: 1100, extraDay: 0 },
+    'Martin – Ecstatic Ceremony':        { flat: 1100, extraDay: 0 },
+    'Chris Fitchew – The Elevate Show':  { flat: 1100, extraDay: 0 },
+    'Bageecha – Hindi Film Retro Band':  { flat: 1100, extraDay: 0 },
+    'Annida – Ecstatic Ceremony':        { flat: 1100, extraDay: 0 },
+    'Kaprila – Moon Choir':              { flat: 1100, extraDay: 0 },
+    'Aditya – Afro Drum Circle':         { flat: 1100, extraDay: 0 },
+    'Chris Fitchew – Moon Olympics':     { flat: 1100, extraDay: 0 },
   },
 };
 
@@ -180,7 +180,7 @@ const PRICING = {
 const GST_RATE = 0.05;
 
 // Food add-on: brunch + dinner, 3 days × ₹1000/day per person
-const FOOD_PRICE_TOTAL = 3600;
+const FOOD_PRICE_TOTAL = 4000; // Moon 2027: ₹3,600 + 10%, rounded to ₹100
 
 // Helper: get per-person price for a given phase
 function getPrice(venue, roomType, phase) {
@@ -325,14 +325,14 @@ function genderFreeBeds(db, venue, room_type, labels, room_size, gender) {
 // Room types closed to new bookings even though the count shows a free bed.
 // Ourem Palace double sharing: the last bed (OW-D02) is taken by facilitator Kunwar, who has no booking.
 // Teraria: the last room (property room 1) is taken by facilitator Aditya +2, who has no booking.
+// Room types closed to new bookings ("Venue::Room type").
+// Moon 2027: Teraria, La La Land and Marron are not taken this year (cards removed from the tickets page).
 const CLOSED_ROOM_TYPES = new Set([
-  'Ourem Palace::Double Sharing',
   'Teraria::Double Sharing', 'Teraria::Triple Sharing', 'Teraria::Private Room',
-  // Bhakti Kutir triple: the last bed is facilitator Sadashiv's (spare bed with Kainaz and Sheena).
-  'Bhakti Kutir::Triple Sharing',
-  // La La Land is not taken this year (hidden on the site).
   'La La Land Chalets::Double Sharing', 'La La Land Chalets::Private Room',
   'La La Land Cottages::Double Sharing', 'La La Land Cottages::Private Room',
+  'Marron · Sea View::Double Sharing', 'Marron · Sea View::Triple Sharing', 'Marron · Sea View::Private Room',
+  'Marron · Garden::Double Sharing', 'Marron · Garden::Triple Sharing', 'Marron · Garden::Private Room',
 ]);
 
 function checkAvailability(db, venue, room_type, guestCount, guests = []) {

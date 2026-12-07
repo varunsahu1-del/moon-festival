@@ -376,7 +376,7 @@ router.post('/api/bookings/:ref/resend-paylink', requireAdmin, async (req, res) 
         amount: amountPaise,
         currency: 'INR',
         accept_partial: false,
-        description: `Moon Festival 2026 — ${booking.venue} · ${booking.room_type}. Total incl. 5% GST: ₹${Math.round(amountPaise / 100).toLocaleString('en-IN')}.`,
+        description: `Moon Festival 2027 — ${booking.venue} · ${booking.room_type}. Total incl. 5% GST: ₹${Math.round(amountPaise / 100).toLocaleString('en-IN')}.`,
         customer: {
           name:    primary.full_name || '',
           email:   primary.email || '',
@@ -432,7 +432,7 @@ router.post('/api/bookings/:ref/split-paylink', requireAdmin, async (req, res) =
     const [link1, link2] = await Promise.all([
       rzp.paymentLink.create({
         amount: part1 * 100, currency: 'INR', accept_partial: false,
-        description: `Moon Festival 2026 — ${booking.booking_ref} · Part 1 of 2 (₹${part1.toLocaleString('en-IN')} of ₹${total.toLocaleString('en-IN')})`,
+        description: `Moon Festival 2027 — ${booking.booking_ref} · Part 1 of 2 (₹${part1.toLocaleString('en-IN')} of ₹${total.toLocaleString('en-IN')})`,
         customer: { name: primary.full_name || '', email: primary.email || '', contact },
         notify: { sms: false, email: false }, reminder_enable: true,
         notes: { booking_ref: booking.booking_ref, type: 'split_part1' },
@@ -440,7 +440,7 @@ router.post('/api/bookings/:ref/split-paylink', requireAdmin, async (req, res) =
       }),
       rzp.paymentLink.create({
         amount: part2 * 100, currency: 'INR', accept_partial: false,
-        description: `Moon Festival 2026 — ${booking.booking_ref} · Part 2 of 2 (₹${part2.toLocaleString('en-IN')} balance)`,
+        description: `Moon Festival 2027 — ${booking.booking_ref} · Part 2 of 2 (₹${part2.toLocaleString('en-IN')} balance)`,
         customer: { name: primary.full_name || '', email: primary.email || '', contact },
         notify: { sms: false, email: false }, reminder_enable: true,
         notes: { booking_ref: booking.booking_ref, type: 'split_part2' },
@@ -500,7 +500,7 @@ router.post('/api/bookings/:ref/addon-paylink', requireAdmin, async (req, res) =
       amount: amountWithGst * 100,
       currency: 'INR',
       accept_partial: false,
-      description: `Moon Festival 2026 — Add-ons for ${booking.booking_ref}. Total incl. 5% GST: ₹${amountWithGst.toLocaleString('en-IN')}.`,
+      description: `Moon Festival 2027 — Add-ons for ${booking.booking_ref}. Total incl. 5% GST: ₹${amountWithGst.toLocaleString('en-IN')}.`,
       customer: {
         name:    primary.full_name || '',
         email:   primary.email || '',
@@ -633,7 +633,7 @@ router.post('/api/bookings/paylink', requireAdmin, async (req, res) => {
         amount: amountPaise,
         currency: 'INR',
         accept_partial: false,
-        description: `Moon Festival 2026 — ${venue} · ${room_type}`,
+        description: `Moon Festival 2027 — ${venue} · ${room_type}`,
         customer: {
           name:    guest.full_name,
           email:   guest.email,
@@ -986,7 +986,7 @@ router.get('/api/public/pricing', (req, res) => {
 // Public: tribal lunch availability per day (cap 30 per day)
 router.get('/api/public/tribal-lunch', (req, res) => {
   const TRIBAL_CAP = 70;
-  const days = ['27', '28', '29'];
+  const days = ['26', '27', '28'];
   const byDay = {};
   days.forEach(d => {
     const row = db.prepare(`SELECT COALESCE(SUM(guest_count), 0) as total FROM bookings WHERE status IN ('paid','pending','upi_pending') AND addons LIKE '%Tribal Lunch (${d} Nov)%'`).get();
@@ -1189,8 +1189,8 @@ router.post('/api/bookings/:ref/transfer-paylink', requireAdmin, async (req, res
     const oldAmtFmt = old_price ? `₹${Math.round(parseFloat(String(old_price).replace(/[^\d.]/g,''))||0).toLocaleString('en-IN')}` : '';
     const newAmtFmt = `₹${Math.round(parseFloat(String(booking.total_price).replace(/[^\d.]/g,''))||0).toLocaleString('en-IN')}`;
     const description = old_venue && old_room_type
-      ? `MF2026 Upgrade: ${old_venue} ${old_room_type} (${oldAmtFmt}) → ${booking.venue} ${booking.room_type} (${newAmtFmt}). Balance due: ₹${amountCharged.toLocaleString('en-IN')} incl. GST ₹${gst.toLocaleString('en-IN')}.`
-      : `Moon Festival 2026 — ${booking.venue} · ${booking.room_type}. Balance due: ₹${amountCharged.toLocaleString('en-IN')} incl. 5% GST.`;
+      ? `MF2027 Upgrade: ${old_venue} ${old_room_type} (${oldAmtFmt}) → ${booking.venue} ${booking.room_type} (${newAmtFmt}). Balance due: ₹${amountCharged.toLocaleString('en-IN')} incl. GST ₹${gst.toLocaleString('en-IN')}.`
+      : `Moon Festival 2027 — ${booking.venue} · ${booking.room_type}. Balance due: ₹${amountCharged.toLocaleString('en-IN')} incl. 5% GST.`;
 
     const plink = await rzp.paymentLink.create({
       amount: amountCharged * 100,
@@ -1450,7 +1450,7 @@ router.get('/api/reports/tribal-lunch', requireAdmin, (req, res) => {
   `).all();
 
   function parseTribalDay(addons) {
-    // Handles: "Tribal Lunch (27 Nov)" and "Tribal Lunch · 27 Nov"
+    // Handles: "Tribal Lunch (26 Nov)" and "Tribal Lunch · 26 Nov"
     const match = (addons || '').match(/Tribal Lunch[\s·(]+(\d+) Nov/i);
     if (match) return parseInt(match[1], 10);
     return null;
@@ -1479,7 +1479,7 @@ router.get('/api/reports/tribal-lunch', requireAdmin, (req, res) => {
     return res.json(forDay(parseInt(day, 10)));
   }
 
-  res.json({ day27: forDay(27), day28: forDay(28), day29: forDay(29) });
+  res.json({ day26: forDay(26), day27: forDay(27), day28: forDay(28) });
 });
 
 // API: massage list
@@ -1499,7 +1499,7 @@ router.get('/api/reports/massage', requireAdmin, (req, res) => {
   res.json(rows.map(r => ({ ...r, hotel_number: r.hotel_number || '' })));
 });
 
-// API: pre-arrival (arriving 26 Nov)
+// API: pre-arrival (arriving 25 Nov)
 router.get('/api/reports/pre-arrival', requireAdmin, (req, res) => {
   const rows = db.prepare(`
     SELECT b.booking_ref, g.full_name, g.whatsapp, b.venue, b.room_type,
@@ -1509,7 +1509,7 @@ router.get('/api/reports/pre-arrival', requireAdmin, (req, res) => {
     JOIN bookings b ON b.id = g.booking_id
     LEFT JOIN room_hotel_numbers rhn ON rhn.venue = b.venue AND rhn.label = COALESCE(g.room_number, b.room_number)
     WHERE b.status IN ('paid','pending','upi_pending')
-      AND b.arrival_date = '26 Nov'
+      AND b.arrival_date = '25 Nov'
     ORDER BY b.venue, COALESCE(g.room_number, b.room_number)
   `).all();
   res.json(rows.map(r => ({ ...r, hotel_number: r.hotel_number || '' })));
@@ -1690,31 +1690,93 @@ router.post('/api/rooms/auto-assign-all', requireAdmin, (req, res) => {
   res.json({ total: unassigned.length, assigned });
 });
 
-router.post('/api/archive-season', requireAdmin, (req, res) => {
-  const { confirm_text, year } = req.body;
-  if (!year || !confirm_text) return res.status(400).json({ error: 'Missing fields' });
-  if (confirm_text !== `ARCHIVE ${year}`) return res.status(400).json({ error: 'Confirmation text does not match' });
+// ── Start Moon 2027 ─────────────────────────────────────────────────────────
+// Run once by the admin from Settings. It:
+//   1. saves a consistent copy of the whole 2026 database to data/archive-2026.db (checked before anything is cleared)
+//   2. copies the carry-forward guests below into carry_forwards
+//   3. clears 2026 bookings, guests, logs, applications and promo codes
+//      (keeps the newsletter list, room-number mapping, admin login and settings)
+//   4. sets season 2027 and the 2027 price-phase calendar, which opens the full site
+// Booking numbers continue after MF-0236 (see LAST_2026_REF in db.js).
+const CARRY_FORWARDS_2026 = [
+  { ref: 'MF-0001', guest_number: 1, credit: 50505, note: 'Her share of MF-0001, incl. GST. Paid to Moon.' },
+  { ref: 'MF-0069', guest_number: 2, credit: 41580, note: 'Her share of MF-0069, incl. GST. Paid to Moon.' },
+  { ref: 'MF-0008', guest_number: 1, credit: 29715, note: '₹28,300 + 5% GST. Paid to Moon (Razorpay).' },
+  { ref: 'MF-0031', guest_number: 1, credit: 42630, note: '₹40,600 + 5% GST. Paid to Moon (Razorpay).' },
+  { ref: 'MF-0053', guest_number: 1, credit: 42630, note: '₹40,600 + 5% GST. Paid to Destiny directly, not to Moon.' },
+];
+const PHASE_DATES_2027 = {
+  earlyBird: { start: '2026-12-01', end: '2027-08-31' },
+  phase2:    { start: '2027-09-01', end: '2027-09-30' },
+  phase3:    { start: '2027-10-01', end: '2027-10-31' },
+  phase4:    { start: '2027-11-01', end: '2027-11-29' },
+};
+
+router.post('/api/start-season', requireAdmin, (req, res) => {
+  const { seasonOpen, CURRENT_SEASON } = require('../settings');
+  if ((req.body || {}).confirm_text !== 'START MOON 2027') return res.status(400).json({ error: 'Confirmation text does not match' });
+  if (seasonOpen()) return res.status(400).json({ error: 'Moon ' + CURRENT_SEASON + ' is already started.' });
+
+  const { DatabaseSync } = require('node:sqlite');
+  const archivePath = path.join(__dirname, '../../data/archive-2026.db');
+  if (fs.existsSync(archivePath)) return res.status(400).json({ error: 'data/archive-2026.db already exists. Nothing was changed.' });
 
   try {
-    const { db } = require('../db');
-    const dbPath      = path.join(__dirname, '../../data/moonfestival.db');
-    const archivePath = path.join(__dirname, `../../data/archive-${year}.db`);
+    // 1. Consistent copy (includes anything still in the WAL), then check it
+    db.exec(`VACUUM INTO '${archivePath.replace(/'/g, "''")}'`);
+    const arch = new DatabaseSync(archivePath, { readOnly: true });
+    const ok = arch.prepare('PRAGMA integrity_check').get();
+    const archCount = arch.prepare('SELECT COUNT(*) AS n FROM bookings').get().n;
+    arch.close();
+    const liveCount = db.prepare('SELECT COUNT(*) AS n FROM bookings').get().n;
+    if (Object.values(ok)[0] !== 'ok' || archCount !== liveCount) {
+      return res.status(500).json({ error: 'The 2026 archive did not check out, so nothing was cleared.' });
+    }
 
-    // Copy DB file as archive
-    fs.copyFileSync(dbPath, archivePath);
+    // 2. Carry-forward guests, read from the 2026 rows before they are cleared
+    const findGuest = db.prepare(`SELECT g.full_name, g.whatsapp, g.email, g.city FROM guests g
+      JOIN bookings b ON b.id = g.booking_id WHERE b.booking_ref = ? AND g.guest_number = ?`);
+    const carry = CARRY_FORWARDS_2026.map(c => ({ ...c, guest: findGuest.get(c.ref, c.guest_number) || {} }));
 
-    // Wipe live tables (keep admin credentials, settings, inventory config)
-    db.exec('DELETE FROM guests');
-    db.exec('DELETE FROM bookings');
-    db.exec('DELETE FROM applications');
-    db.exec('DELETE FROM room_label_overrides');
-    db.exec('DELETE FROM room_hotel_numbers');
-    db.exec('DELETE FROM sqlite_sequence WHERE name IN ("bookings","guests","applications")');
+    db.exec('BEGIN');
+    try {
+      const ins = db.prepare(`INSERT INTO carry_forwards (from_ref, guest_name, whatsapp, email, city, credit_incl_gst, note)
+        VALUES (?, ?, ?, ?, ?, ?, ?)`);
+      for (const c of carry) ins.run(c.ref, c.guest.full_name || null, c.guest.whatsapp || null, c.guest.email || null, c.guest.city || null, c.credit, c.note);
 
-    res.json({ ok: true, archive: `archive-${year}.db` });
+      // 3. Clear 2026 data
+      for (const t of ['guests', 'bookings', 'booking_log', 'addon_log', 'applications', 'promo_codes']) db.exec(`DELETE FROM ${t}`);
+      try { db.exec('DELETE FROM guests_new'); } catch (_) {}
+      db.exec(`DELETE FROM sqlite_sequence WHERE name IN ('guests','bookings','booking_log','addon_log','applications','promo_codes')`);
+      db.exec('COMMIT');
+    } catch (e) {
+      db.exec('ROLLBACK');
+      throw e;
+    }
+    try { db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); } catch (_) {}
+
+    // 4. Open Moon 2027: phase follows the 2027 calendar from now on
+    const s = readSettings();
+    delete s.phase;
+    s.phaseDates = PHASE_DATES_2027;
+    s.season = CURRENT_SEASON;
+    writeSettings(s);
+
+    res.json({ ok: true, archive: 'archive-2026.db', archived_bookings: archCount, carry_forwards: carry.length, phase: resolvePhase() });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
+});
+
+// Carry-forward credits from 2026 (shown on the dashboard)
+router.get('/api/carry-forwards', requireAdmin, (req, res) => {
+  res.json(db.prepare('SELECT * FROM carry_forwards ORDER BY id').all());
+});
+router.post('/api/carry-forwards/:id/used', requireAdmin, (req, res) => {
+  const ref = String((req.body || {}).used_on_ref || '').trim().toUpperCase();
+  if (ref && !/^MF-\d{4}$/.test(ref)) return res.status(400).json({ error: 'Use a booking number like MF-0240, or leave it empty.' });
+  db.prepare('UPDATE carry_forwards SET used_on_ref = ? WHERE id = ?').run(ref || null, req.params.id);
+  res.json({ ok: true });
 });
 
 // CA GST Report — Excel

@@ -42,7 +42,7 @@ app.get('/api/public/tribal-lunch', (() => {
   return (req, res) => {
     const TRIBAL_CAP = 70;
     const byDay = {};
-    ['27','28','29'].forEach(d => {
+    ['26','27','28'].forEach(d => {
       const row = db.prepare(`SELECT COALESCE(SUM(guest_count),0) as total FROM bookings WHERE status IN ('paid','pending','upi_pending') AND addons LIKE ?`).get(`%Tribal Lunch (${d} Nov)%`);
       const booked = row ? row.total : 0;
       byDay[d] = { booked, cap: TRIBAL_CAP, remaining: Math.max(0, TRIBAL_CAP - booked), soldOut: booked >= TRIBAL_CAP };
@@ -52,10 +52,13 @@ app.get('/api/public/tribal-lunch', (() => {
 })());
 app.use('/img', require('./routes/images'));
 
-// Season closed (2026 over, 2027 not open yet): booking pages go to the holding page.
+// Until Moon 2027 is started from the dashboard, booking pages go to the holding page.
 // Admin, my-booking, pay, UPI/bank pay pages and payment webhooks keep working.
-const SEASON_CLOSED_PAGES = ['tickets', 'book', 'stay', 'pricing', 'accommodations', 'venue', 'festival-pass', 'moonfam'];
-app.get(['/halfmoon', ...SEASON_CLOSED_PAGES.flatMap(p => [`/${p}`, `/${p}.html`])], (req, res) => res.redirect(302, '/'));
+const { seasonOpen } = require('./settings');
+const SEASON_CLOSED_PAGES = ['tickets', 'book', 'stay', 'pricing', 'accommodations', 'venue', 'festival-pass'];
+app.get(SEASON_CLOSED_PAGES.flatMap(p => [`/${p}`, `/${p}.html`]), (req, res, next) => seasonOpen() ? next() : res.redirect(302, '/'));
+// Moon Fam page still shows the 2026 line-up: keep it closed until the 2027 line-up is in.
+app.get(['/moonfam', '/moonfam.html'], (req, res) => res.redirect(302, '/'));
 
 // Custom payment page + API
 app.get('/pay', (req, res) => res.sendFile('pay.html', { root: path.join(__dirname, '..') }));
@@ -78,9 +81,9 @@ function getPartial(name) {
 }
 
 app.use((req, res, next) => {
-  // Season closed: the home page is the 2027 holding page
+  // Home page: the full 2027 site once the season is started, otherwise the holding page
   const isHome = req.path === '/' || req.path === '/index.html';
-  let filePath = path.join(ROOT, isHome ? 'coming-2027.html' : req.path);
+  let filePath = path.join(ROOT, isHome ? (seasonOpen() ? 'index.html' : 'coming-2027.html') : req.path);
   // Clean URL support: try appending .html if no extension and file doesn't exist
   if (!path.extname(req.path) && !fs.existsSync(filePath)) {
     const withHtml = filePath + '.html';
