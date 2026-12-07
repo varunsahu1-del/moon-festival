@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-07 | Stay and pricing pages show the 2027 prices (Early Bird column added to pricing, countdown to 1 Sep 2027, tables scroll sideways on phones; Teraria/Marron and the old Maroon panel removed, La Rocha added to pricing, all 'Pricing TBD' rows filled) | stay.html, pricing.html | b1d5acd | Yes |
 | 2026-12-07 | Moon 2027: Marron (Sea View and Garden) removed — cards gone from the tickets and stay pages, dropped from both FAQ stay lists (Teraria also dropped from the tickets FAQ), Marron bookings closed on the server | tickets.html, stay.html, faq.html, server/inventory.js, CHANGELOG.md | 8691de6 | Yes (opens with Start Moon 2027) |
 | 2026-12-07 | Moon 2027: La La Land (Chalets and Cottages) removed — both cards gone from the tickets page and La La Land bookings closed on the server | tickets.html, server/inventory.js, CHANGELOG.md | 8691de6 | Yes (opens with Start Moon 2027) |
 | 2026-12-06 | Moon 2027 follow-up: red low-stock labels removed from all properties (Sold Out still shows); Teraria card removed and Teraria bookings closed (also dropped from the FAQ stay list); room prices for Bhakti, Marron, Destiny, Ourem and La La Land set from the Acco 27' sheet rounded to ₹100 (all phases and early-arrival night); La Rocha keeps 2026 +10% | tickets.html, faq.html, server/inventory.js, CHANGELOG.md | 8691de6 | Yes (opens with Start Moon 2027) |
