@@ -18,13 +18,13 @@
   <meta property="og:site_name" content="Moon Festival" />
   <meta property="og:url" content="https://moonfestival.in/pricing.html" />
   <meta property="og:title" content="Pricing — Moon Festival 2027" />
-  <meta property="og:description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, and Phase 3. 26–29 November · South Goa." />
+  <meta property="og:description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, Phase 3 and Phase 4. 26–28 November · South Goa." />
   <meta property="og:image" content="https://moonfestival.in/Home%20Page%20Images/1.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pricing — Moon Festival 2027" />
-  <meta name="twitter:description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, and Phase 3. 26–29 November · South Goa." />
+  <meta name="twitter:description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, Phase 3 and Phase 4. 26–28 November · South Goa." />
   <meta name="twitter:image" content="https://moonfestival.in/Home%20Page%20Images/1.jpg" />
-  <meta name="description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, and Phase 3. 26–28 November · South Goa, India." />
+  <meta name="description" content="Accommodation pricing for Moon Festival 2027 — Early Bird, Phase 2, Phase 3 and Phase 4. 26–28 November · South Goa, India." />
   <link rel="stylesheet" href="styles.css" />
   <style>
     :root { --ink: #191406; --ink-2: #191406; }
@@ -108,6 +108,7 @@
     }
     .venue-block-body-inner {
       padding-bottom: 20px;
+      overflow-x: auto; /* 4 price columns: scroll sideways on narrow phones */
     }
 
     .pricing-table {
@@ -237,10 +238,10 @@
 <!-- ── HERO ─────────────────────────────────────────────── -->
 <div class="schedule-hero-content" style="padding-top: calc(var(--s-24) + 90px); padding-bottom: var(--s-16); background: #7A3A18;">
   <h1 class="schedule-hero-title" style="color: #EDD4B2 !important;">Pricing</h1>
-  <p class="schedule-hero-sub">Phase 2</p>
+  <p class="schedule-hero-sub" id="heroPhase">Moon Festival 2027</p>
 </div>
 <div style="background: var(--ink); text-align: center; padding: var(--s-6) var(--pad);">
-  <p id="currentPhaseLabel" style="font-family:'Josefin Sans',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#EDD4B2;margin:0 0 0.5rem;">Phase 2 Ends 30 September</p>
+  <p id="currentPhaseLabel" style="font-family:'Josefin Sans',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#EDD4B2;margin:0 0 0.5rem;">Early Bird Ends 31 August</p>
 
   <!-- Countdown timer -->
   <div id="eb-countdown-block" style="display:none;margin-top:1.4rem;">
@@ -299,7 +300,7 @@
 
   <script>
     (function(){
-      const end = new Date('2026-10-01T00:00:00');
+      const end = new Date('2027-09-01T00:00:00');
       const block = document.getElementById('eb-countdown-block');
 
       function update() {
@@ -339,56 +340,46 @@ const PRICING = {
   'Bhakti Kutir': {
     notes: 'Non-AC · Eco Retreat · Festival Favourite',
     rooms: [
-      { name: 'Triple Sharing', note: '1 bed in a 3-bed room',   phase2: 31000, phase3: 32500, phase4: 34000, extraDay: 1500 },
-      { name: 'Double Sharing', note: '1 bed in a 2-bed room',   phase2: 36000, phase3: 37500, phase4: 39000, extraDay: 2500 },
-      { name: 'Private Room',   note: 'Entire room for yourself', phase2: 48000, phase3: 49500, phase4: 51000, extraDay: 3000 },
+      { name: 'Triple Sharing', note: '1 bed in a 3-bed room', earlyBird: 32500, phase2: 32500, phase3: 33600, phase4: 37400, extraDay: 1500 },
+      { name: 'Double Sharing', note: '1 bed in a 2-bed room', earlyBird: 38000, phase2: 38000, phase3: 39600, phase4: 41700, extraDay: 2500 },
+      { name: 'Private Room', note: 'Entire room for yourself', earlyBird: 51200, phase2: 52800, phase3: 53400, phase4: 56100, extraDay: 3000 },
     ]
   },
   'Bhakti Dorm': {
     notes: 'Non-AC · Eco Retreat · Festival Venue',
     rooms: [
-      { name: '4 Bed Dorm', note: '4-bed dorm · females only', phase2: 27000, phase3: 28500, phase4: 30000, extraDay: 800 },
-      { name: '6 Bed Dorm', note: '6-bed dorm · mixed',        phase2: 25500, phase3: 27000, phase4: 28500, extraDay: 700 },
+      { name: 'Room for 4', note: '4 beds in one room', earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800 },
+      { name: '4 Bed Dorm', note: '4-bed dorm · mixed', earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800 },
+      { name: '6 Bed Dorm', note: '6-bed dorm · mixed', earlyBird: 26400, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700 },
     ]
   },
   'Destiny': {
     notes: '1 min walk · AC · Luxury · Plunge Pool · Beach Access',
     rooms: [
-      { name: 'Double Sharing', note: '1 bed in a 2-bed room',   phase2: 56500, phase3: 58000, phase4: 59500, extraDay: 7000  },
-      { name: 'Private Room',   note: 'Entire room for yourself', phase2: 83400, phase3: 84900, phase4: 86400, extraDay: 12000 },
+      { name: 'Double Sharing', note: '1 bed in a 2-bed room', earlyBird: 60500, phase2: 62200, phase3: 62200, phase4: 65500, extraDay: 7000 },
+      { name: 'Private Room', note: 'Entire room for yourself', earlyBird: 90100, phase2: 91700, phase3: 91700, phase4: 95000, extraDay: 12000 },
     ]
   },
   'Ourem Palace': {
     notes: '3 mins walk · AC · Partial Sea View',
     rooms: [
-      { name: 'Double Sharing', note: '1 bed in a 2-bed heritage room', phase2: 46000, phase3: 47500, phase4: 49000, extraDay: 3500 },
-      { name: 'Private Room',   note: 'Entire room for yourself',        phase2: 60400, phase3: 61900, phase4: 63400, extraDay: 6000 },
+      { name: 'Double Sharing', note: '1 bed in a 2-bed heritage room', earlyBird: 44000, phase2: 44000, phase3: 44600, phase4: 47900, extraDay: 3500 },
+      { name: 'Private Room', note: 'Entire room for yourself', earlyBird: 60500, phase2: 60500, phase3: 62200, phase4: 65500, extraDay: 6000 },
     ]
   },
-  'Teraria': {
-    notes: '6 mins walk · AC · Cosy · Best Value',
+  'La Rocha': {
+    notes: 'AC · Sea View · Palolem Beach',
     rooms: [
-      { name: 'Double Sharing', note: '1 bed in a 2-bed room',   phase2: 33500, phase3: 35000, phase4: 36500, extraDay: 3000 },
-      { name: 'Private Room',   note: 'Entire room for yourself', phase2: 46600, phase3: 48100, phase4: 49600, extraDay: 4500 },
-    ]
-  },
-  'Marron · Sea View': {
-    notes: '4 mins walk · AC · Luxury · Sea Facing',
-    rooms: [
-      { name: 'Double Sharing', note: '1 bed in a 2-bed room',   phase2: 51400, phase3: 52900, phase4: 54400, extraDay: 4500 },
-      { name: 'Private Room',   note: 'Entire room for yourself', phase2: 73400, phase3: 74900, phase4: 76400, extraDay: 8500 },
-    ]
-  },
-  'Marron · Garden': {
-    notes: '4 mins walk · AC · Luxury · Beach Access',
-    rooms: [
-      { name: 'Double Sharing', note: '1 bed in a 2-bed room',   phase2: 41000, phase3: 42500, phase4: 44000, extraDay: 3500 },
-      { name: 'Private Room',   note: 'Entire room for yourself', phase2: 56400, phase3: 57900, phase4: 59400, extraDay: 6500 },
+      { name: 'Sea View Private', note: 'Entire sea-view room for yourself', earlyBird: 76900, phase2: 76900, phase3: 76900, phase4: 76900, extraDay: 7700 },
+      { name: 'Upper Sea View Double', note: '1 bed in a 2-bed room', earlyBird: 56700, phase2: 56700, phase3: 56700, phase4: 56700, extraDay: 3900 },
+      { name: 'Upper Sea View Private', note: 'Entire room for yourself', earlyBird: 74700, phase2: 74700, phase3: 74700, phase4: 74700, extraDay: 6600 },
+      { name: 'Deluxe Double', note: '1 bed in a 2-bed room', earlyBird: 56100, phase2: 56100, phase3: 56100, phase4: 56100, extraDay: 3300 },
+      { name: 'Deluxe Private', note: 'Entire room for yourself', earlyBird: 89100, phase2: 89100, phase3: 89100, phase4: 89100, extraDay: 6600 },
     ]
   },
 };
 
-const PHASE_LABELS = { phase2: 'Phase 2 Ends 30 September', phase3: 'Phase 3 Ends 31 October', phase4: 'Phase 4' };
+const PHASE_LABELS = { earlyBird: 'Early Bird Ends 31 August', phase2: 'Phase 2 Ends 30 September', phase3: 'Phase 3 Ends 31 October', phase4: 'Phase 4' };
 
 function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
 
@@ -399,7 +390,7 @@ function savings(active, phase2) {
 }
 
 async function render() {
-  let phase = 'phase2';
+  let phase = 'earlyBird';
   try {
     const r = await fetch('/api/public/pricing');
     if (r.ok) {
@@ -433,6 +424,7 @@ async function render() {
             <thead>
               <tr>
                 <th>Room Type</th>
+                <th class="${phase === 'earlyBird' ? 'th-active' : ''}">Early Bird</th>
                 <th class="${phase === 'phase2' ? 'th-active' : ''}">Phase 2</th>
                 <th class="${phase === 'phase3' ? 'th-active' : ''}">Phase 3</th>
                 <th class="${phase === 'phase4' ? 'th-active' : ''}">Phase 4</th>
@@ -444,6 +436,7 @@ async function render() {
       html += `
               <tr>
                 <td class="td-room">${r.name}<span class="td-note">${r.note}</span></td>
+                <td class="td-price ${phase === 'earlyBird' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(r.earlyBird)}${phase === 'earlyBird' ? savings(r.earlyBird, r.phase4) : ''}</div></td>
                 <td class="td-price ${phase === 'phase2' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(r.phase2)}${phase === 'phase2' ? savings(r.phase2, r.phase4) : ''}</div></td>
                 <td class="td-price ${phase === 'phase3' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(r.phase3)}${phase === 'phase3' ? savings(r.phase3, r.phase4) : ''}</div></td>
                 <td class="td-price ${phase === 'phase4' ? 'active-price td-active-col' : ''}">${fmt(r.phase4)}</td>
@@ -455,9 +448,10 @@ async function render() {
   }
 
   const festivalPasses = [
-    { name: '3-Day Pass', note: '26–28 Nov · all workshops, ceremonies, music &amp; talks', phase2: 19000, phase3: 20000, phase4: 21000 },
-    { name: 'Day Pass',   note: 'Single day · 26, 27, or 28 Nov',                           phase2: 7000,  phase3: 7500,  phase4: 8000  },
-  ];
+    { name: '3-Day Pass', note: '26–28 Nov · all workshops, ceremonies, music &amp; talks', earlyBird: 23100, phase2: 23100, phase3: 23100, phase4: 23100 },
+    { name: '2-Day Pass', note: 'Any two days · 26, 27 or 28 Nov',                          earlyBird: 16000, phase2: 16000, phase3: 16000, phase4: 16000 },
+    { name: 'Day Pass',   note: 'Single day · 26, 27, or 28 Nov',                           earlyBird: 8300,  phase2: 8300,  phase3: 8300,  phase4: 8300  },
+  ]
 
   html += `
   <div class="venue-block" style="display:none;border:none;">
@@ -471,7 +465,8 @@ async function render() {
           <thead>
             <tr>
               <th>Ticket</th>
-              <th class="${phase === 'phase2' ? 'th-active' : ''}">Phase 2</th>
+              <th class="${phase === 'earlyBird' ? 'th-active' : ''}">Early Bird</th>
+                <th class="${phase === 'phase2' ? 'th-active' : ''}">Phase 2</th>
               <th class="${phase === 'phase3' ? 'th-active' : ''}">Phase 3</th>
               <th class="${phase === 'phase4' ? 'th-active' : ''}">Phase 4</th>
             </tr>
@@ -480,6 +475,7 @@ async function render() {
             ${festivalPasses.map(p => `
             <tr>
               <td class="td-room">${p.name}<span class="td-note">${p.note}</span></td>
+              <td class="td-price ${phase === 'earlyBird' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(p.earlyBird)}${phase === 'earlyBird' ? savings(p.earlyBird, p.phase4) : ''}</div></td>
               <td class="td-price ${phase === 'phase2' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(p.phase2)}${phase === 'phase2' ? savings(p.phase2, p.phase4) : ''}</div></td>
               <td class="td-price ${phase === 'phase3' ? 'active-price td-active-col' : ''}"><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${fmt(p.phase3)}${phase === 'phase3' ? savings(p.phase3, p.phase4) : ''}</div></td>
               <td class="td-price ${phase === 'phase4' ? 'active-price td-active-col' : ''}">${fmt(p.phase4)}</td>
@@ -490,7 +486,7 @@ async function render() {
     </div>
   </div>`;
 
-  html += `<p class="gst-note"><strong>+5% GST</strong> added at checkout &nbsp;·&nbsp; All prices are per person &nbsp;·&nbsp; <strong>Phase 2</strong> pricing ends 30 September.</p>`;
+  html += `<p class="gst-note"><strong>+5% GST</strong> added at checkout &nbsp;·&nbsp; All prices are per person &nbsp;·&nbsp; ${{ earlyBird: '<strong>Early Bird</strong> pricing ends 31 August.', phase2: '<strong>Phase 2</strong> pricing ends 30 September.', phase3: '<strong>Phase 3</strong> pricing ends 31 October.' }[phase] || ''}</p>`;
   content.innerHTML = html;
 }
 
