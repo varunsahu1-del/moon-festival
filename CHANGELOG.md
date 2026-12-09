@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-09 | Tickets page: "Two Ways to Join Moon" section hidden (heading, intro sentence and the two cards Stay + Festival Pass / Festival Only Pass) | tickets.html | (this commit) | Yes |
 | 2026-12-09 | Tickets page: Festival Only Pass tab hidden in the tab bar; line "Single workshop, day passes, gigs and ecstatic tickets available at the gate" removed | tickets.html | (this commit) | Yes |
 | 2026-12-09 | Early check-in (25 Nov) add-on opened for all La Rocha rooms (was Upper Sea View Private only) | tickets.html | (this commit) | Yes |
 | 2026-12-09 | Early Bird prices and early check-in (extra day) prices set from the Acco 27' sheet: Bhakti Double 37,500, Private 49,500, Room for 4 28,500 (extra day 900), 4 Bed Dorm 28,500, 6 Bed Dorm 26,500; Ourem Double 46,000, Private 58,500; La Rocha Sea View 49,500 / 68,900, Upper Sea View 48,000 / 66,900, Deluxe 47,000 / 64,500; La Rocha extra day 4,000 / 8,000 / 4,000 / 8,000 / 3,500 / 6,500. Phase 2 to 4 unchanged | server/inventory.js, tickets.html, pricing.html | (this commit) | Yes |
