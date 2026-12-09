@@ -35,6 +35,7 @@ const INVENTORY = [
   { venue: 'La La Land Cottages', room_type: 'Double Sharing', unit: 'beds',  capacity: 4, rooms: 2, room_size: 2, gender_rule: 'same_gender', label: '2 rooms × 2 beds' },
   { venue: 'La La Land Cottages', room_type: 'Private Room',   unit: 'rooms', capacity: 3, rooms: 3, room_size: 1, gender_rule: 'any',         label: '3 rooms' },
   // La Rocha (3 categories, 3 rooms each: 2 double sharing + 1 private)
+  { venue: 'La Rocha · Sea View',       room_type: 'Double Sharing', unit: 'beds',  capacity: 2, rooms: 1, room_size: 2, gender_rule: 'same_gender', label: '1 room × 2 beds' },
   { venue: 'La Rocha · Sea View',       room_type: 'Private Room',   unit: 'rooms', capacity: 2, rooms: 2, room_size: 1, gender_rule: 'any',         label: '2 rooms' },
   { venue: 'La Rocha · Upper Sea View', room_type: 'Double Sharing', unit: 'beds',  capacity: 2, rooms: 1, room_size: 2, gender_rule: 'same_gender', label: '1 room × 2 beds' },
   { venue: 'La Rocha · Upper Sea View', room_type: 'Private Room',   unit: 'rooms', capacity: 2, rooms: 2, room_size: 1, gender_rule: 'any',         label: '2 rooms' },
@@ -89,6 +90,7 @@ const ROOM_LABELS = {
     'Room for 4':     ['BK-Q01'],
   },
   'La Rocha · Sea View': {
+    'Double Sharing': ['LRS-D01'],
     'Private Room':   ['LRS-P01','LRS-P02'],
   },
   'La Rocha · Upper Sea View': {
@@ -151,6 +153,7 @@ const PRICING = {
     'Private Room':   { earlyBird: 67500, phase2: 69200, phase3: 59800, phase4: 72500, extraDay: 6500 },
   },
   'La Rocha · Sea View': {
+    'Double Sharing': { earlyBird: 57800, phase2: 57800, phase3: 57800, phase4: 57800, extraDay: 5000 },
     'Private Room':   { earlyBird: 76900, phase2: 76900, phase3: 76900, phase4: 76900, extraDay: 7700 },
   },
   'La Rocha · Upper Sea View': {
