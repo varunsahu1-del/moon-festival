@@ -55,7 +55,9 @@ app.use('/img', require('./routes/images'));
 // Until Moon 2027 is started from the dashboard, booking pages go to the holding page.
 // Admin, my-booking, pay, UPI/bank pay pages and payment webhooks keep working.
 const { seasonOpen } = require('./settings');
-const SEASON_CLOSED_PAGES = ['tickets', 'book', 'stay', 'pricing', 'accommodations', 'venue', 'festival-pass'];
+// The old stay page is retired: stays are chosen on the tickets page.
+app.get(['/stay', '/stay.html'], (req, res) => res.redirect(302, '/tickets'));
+const SEASON_CLOSED_PAGES = ['tickets', 'book', 'pricing', 'accommodations', 'venue', 'festival-pass'];
 app.get(SEASON_CLOSED_PAGES.flatMap(p => [`/${p}`, `/${p}.html`]), (req, res, next) => seasonOpen() ? next() : res.redirect(302, '/'));
 // Moon Fam page still shows the 2026 line-up: keep it closed until the 2027 line-up is in.
 app.get(['/moonfam', '/moonfam.html'], (req, res) => res.redirect(302, '/'));

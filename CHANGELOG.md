@@ -6,7 +6,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 |---|---|---|---|---|
 | 2026-12-09 | La Rocha Sea View: Room for 2 (Double Sharing, 1 room × 2 beds, LRS-D01) added back at 2026 +10%: ₹57,800 all phases, extra night ₹5,000 | server/inventory.js, tickets.html, pricing.html | (this commit) | Yes |
 | 2026-12-09 | Tickets page: "Come for the Festival / Arrange your own stay" heading (and its empty spacer) removed below the stay cards | tickets.html | (this commit) | Yes |
-| 2026-12-08 | /stay and /stay.html redirect to /tickets (old stay page retired) | server/index.js | not committed | No (user said not yet) |
+| 2026-12-08 | /stay and /stay.html redirect to /tickets (old stay page retired) | server/index.js | (deployed 2026-12-09) | Yes |
 | 2026-12-07 | Stay page photos fixed: Destiny card cover now Destiny/1.jpg, four Bhakti dorm photos point to the Bhakti Dorm folder, missing photo '4 u (3)' removed | stay.html | (this commit) | Yes |
 | 2026-12-07 | Stay and pricing pages show the 2027 prices (Early Bird column added to pricing, countdown to 1 Sep 2027, tables scroll sideways on phones; Teraria/Marron and the old Maroon panel removed, La Rocha added to pricing, all 'Pricing TBD' rows filled) | stay.html, pricing.html | b1d5acd | Yes |
 | 2026-12-07 | Moon 2027: Marron (Sea View and Garden) removed — cards gone from the tickets and stay pages, dropped from both FAQ stay lists (Teraria also dropped from the tickets FAQ), Marron bookings closed on the server | tickets.html, stay.html, faq.html, server/inventory.js, CHANGELOG.md | 8691de6 | Yes (opens with Start Moon 2027) |
