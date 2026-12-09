@@ -109,16 +109,16 @@ const ROOM_LABELS = {
 // food add-on is flat ₹3000/day (brunch + dinner), handled client-side
 const PRICING = {
   'Bhakti Kutir': {
-    'Double Sharing': { earlyBird: 38000, phase2: 38000, phase3: 39600, phase4: 41700, extraDay: 2500 },
+    'Double Sharing': { earlyBird: 37500, phase2: 38000, phase3: 39600, phase4: 41700, extraDay: 2500 },
     'Triple Sharing': { earlyBird: 32500, phase2: 32500, phase3: 33600, phase4: 37400, extraDay: 1500 },
-    'Private Room':    { earlyBird: 51200, phase2: 52800, phase3: 53400, phase4: 56100, extraDay: 3000 },
-    '4 Bed Dorm':     { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    'Private Room':    { earlyBird: 49500, phase2: 52800, phase3: 53400, phase4: 56100, extraDay: 3000 },
+    '4 Bed Dorm':     { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
     // Same dorm under its current name. Inventory and tickets.html use "4 Bed Mixed Dorm";
     // without this entry the server skipped its price check for the room.
-    '4 Bed Mixed Dorm': { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
-    '6 Bed Dorm':     { earlyBird: 26400, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700  },
+    '4 Bed Mixed Dorm': { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    '6 Bed Dorm':     { earlyBird: 26500, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700  },
     // 4 sharing room: same prices as the 4 Bed Dorm.
-    'Room for 4':     { earlyBird: 28100, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    'Room for 4':     { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 900  },
   },
   'Marron · Sea View': {
     'Double Sharing': { earlyBird: 54900, phase2: 56500, phase3: 56500, phase4: 59800, extraDay: 4500 },
@@ -135,9 +135,9 @@ const PRICING = {
     'Private Room':   { earlyBird: 90100, phase2: 91700, phase3: 91700, phase4: 95000, extraDay: 12000 },
   },
   'Ourem Palace': {
-    'Double Sharing': { earlyBird: 44000, phase2: 44000, phase3: 44600, phase4: 47900, extraDay: 3500 },
+    'Double Sharing': { earlyBird: 46000, phase2: 44000, phase3: 44600, phase4: 47900, extraDay: 3500 },
     'Triple Sharing': { earlyBird: 39600, phase2: 41300, phase3: 42900, phase4: 44600, extraDay: 2100 },
-    'Private Room':   { earlyBird: 60500, phase2: 60500, phase3: 62200, phase4: 65500, extraDay: 6000 },
+    'Private Room':   { earlyBird: 58500, phase2: 60500, phase3: 62200, phase4: 65500, extraDay: 6000 },
   },
   'Teraria': {
     'Double Sharing': { earlyBird: 35200, phase2: 36900, phase3: 37400, phase4: 39400, extraDay: 3300 },
@@ -153,16 +153,16 @@ const PRICING = {
     'Private Room':   { earlyBird: 67500, phase2: 69200, phase3: 59800, phase4: 72500, extraDay: 6500 },
   },
   'La Rocha · Sea View': {
-    'Double Sharing': { earlyBird: 57800, phase2: 57800, phase3: 57800, phase4: 57800, extraDay: 5000 },
-    'Private Room':   { earlyBird: 76900, phase2: 76900, phase3: 76900, phase4: 76900, extraDay: 7700 },
+    'Double Sharing': { earlyBird: 49500, phase2: 57800, phase3: 57800, phase4: 57800, extraDay: 4000 },
+    'Private Room':   { earlyBird: 68900, phase2: 76900, phase3: 76900, phase4: 76900, extraDay: 8000 },
   },
   'La Rocha · Upper Sea View': {
-    'Double Sharing': { earlyBird: 56700, phase2: 56700, phase3: 56700, phase4: 56700, extraDay: 3900 },
-    'Private Room':   { earlyBird: 74700, phase2: 74700, phase3: 74700, phase4: 74700, extraDay: 6600 },
+    'Double Sharing': { earlyBird: 48000, phase2: 56700, phase3: 56700, phase4: 56700, extraDay: 4000 },
+    'Private Room':   { earlyBird: 66900, phase2: 74700, phase3: 74700, phase4: 74700, extraDay: 8000 },
   },
   'La Rocha · Deluxe': {
-    'Double Sharing': { earlyBird: 56100, phase2: 56100, phase3: 56100, phase4: 56100, extraDay: 3300 },
-    'Private Room':   { earlyBird: 89100, phase2: 89100, phase3: 89100, phase4: 89100, extraDay: 6600 },
+    'Double Sharing': { earlyBird: 47000, phase2: 56100, phase3: 56100, phase4: 56100, extraDay: 3500 },
+    'Private Room':   { earlyBird: 64500, phase2: 89100, phase3: 89100, phase4: 89100, extraDay: 6500 },
   },
   'Festival Access': {
     'Full Festival Pass':         { flat: 23100, extraDay: 0 },
