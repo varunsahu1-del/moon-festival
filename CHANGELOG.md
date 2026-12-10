@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-10 | Terms page 01 Tickets & Registration brought in line with the refund answer: transfer for Moon 2027, or carry forward to Moon 2028 with 50% of the amount paid; 10 days notice (before 17 November) | terms.html | (this commit) | Yes |
 | 2026-12-10 | Refund answer reworded: transfer to another person for Moon 2027, or carry forward to Moon 2028 with 50% of the amount paid; notice period 10 days (before 17 November, was 5 days) | tickets.html, faq.html | (this commit) | Yes |
 | 2026-12-10 | Privacy page: paragraph about Meta (what is sent for ad measurement) added under 05 Sharing Your Information | privacy.html | (this commit) | Yes |
 | 2026-12-10 | Server-side Meta tracking (Conversions API): every paid booking reported to Meta once (online, webhook, payment link, split part 2, dashboard mark-paid), with the pixel click/browser IDs saved at booking time; browser Purchase events carry the same event ID so nothing is counted twice. Sends nothing until META_CAPI_TOKEN is set in the server .env | server/capi.js, server/db.js (5 new bookings columns), server/routes/bookings.js, server/routes/admin.js, book.html, booking-confirmed.html, tickets.html, .env.example | (this commit) | Yes |
