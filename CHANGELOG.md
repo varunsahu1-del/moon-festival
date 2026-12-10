@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-10 | "Who will I share a room with?" answer now names the two mixed rooms at Bhakti Kutir (4-bed mixed room, 6-bed mixed dorm) as the exceptions to same-gender rooms | tickets.html | (this commit) | Yes |
 | 2026-12-10 | Festival Only Pass meals set to 1,500 a day (was 1,700) so 3 days = 4,500, matching the stay meals add-on; dashboard figures 4,500 / 3,000 / 1,500 | tickets.html, server/views/dashboard.html | (this commit) | Yes |
 | 2026-12-10 | Meals add-on (6 meals, 26–28 Nov) raised from 4,000 to 4,500 per person: add-on box, FAQ answers on tickets and FAQ pages, server price, dashboard fallbacks. Festival Only Pass meals (1,700/day) unchanged | tickets.html, faq.html, server/inventory.js, server/views/dashboard.html | (this commit) | Yes |
 | 2026-12-10 | Terms page 01 Tickets & Registration brought in line with the refund answer: transfer for Moon 2027, or carry forward to Moon 2028 with 50% of the amount paid; 10 days notice (before 17 November) | terms.html | (this commit) | Yes |
