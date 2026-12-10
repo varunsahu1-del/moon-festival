@@ -183,7 +183,7 @@ const PRICING = {
 const GST_RATE = 0.05;
 
 // Food add-on: brunch + dinner, 3 days × ₹1000/day per person
-const FOOD_PRICE_TOTAL = 4000; // Moon 2027: ₹3,600 + 10%, rounded to ₹100
+const FOOD_PRICE_TOTAL = 4500; // Moon 2027 meals add-on (6 meals, 26–28 Nov), per person
 
 // Helper: get per-person price for a given phase
 function getPrice(venue, roomType, phase) {

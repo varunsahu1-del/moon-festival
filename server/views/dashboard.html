@@ -1988,7 +1988,7 @@ async function loadInventoryDetail() {
   window.VENUE_PRICES  = config.pricing;
   window._currentPhase = config.phase || 'earlyBird';
   window.__GST_RATE    = config.gst_rate || 0.05;
-  window.__FOOD_PRICE  = config.food_price || 4000;
+  window.__FOOD_PRICE  = config.food_price || 4500;
   window.getVenuePrice = (venue, roomType) => {
     const tiers = window.VENUE_PRICES?.[venue]?.[roomType];
     if (!tiers) return 0;
@@ -3529,7 +3529,7 @@ function renderDrawer(booking, guests, breakdown) {
     // Build catalog: existing addons + standard ones not yet booked
     const GUEST_ADDON_CATALOG = isFestivalOnlyBooking ? [] : [
       { key: 'Arrive Early · 25 Nov',     price: null  }, // price varies by venue/room
-      { key: 'Meals · 26–28 Nov',         price: window.__FOOD_PRICE || 4000 },
+      { key: 'Meals · 26–28 Nov',         price: window.__FOOD_PRICE || 4500 },
       { key: 'Tribal Lunch (26 Nov)',      price: 0 },
       { key: 'Tribal Lunch (27 Nov)',      price: 0 },
       { key: 'Tribal Lunch (28 Nov)',      price: 0 },
@@ -5563,7 +5563,7 @@ async function submitAddBooking() {
 
 const AB_ADDON_CATALOG = [
   { name: 'Arrive Early · 25 Nov', desc: 'Festival begins 7am on the 26th', price: 0, extraDayPrice: true },
-  { name: 'Meals at the Venue · 26–28 Nov', desc: '6 meals · brunch & dinner · per person', price: window.__FOOD_PRICE||4000 },
+  { name: 'Meals at the Venue · 26–28 Nov', desc: '6 meals · brunch & dinner · per person', price: window.__FOOD_PRICE||4500 },
   { name: 'Tribal Lunch',           desc: 'Included with meals · choose one day', price: 0, days: ['26 Nov','27 Nov','28 Nov'], mealsOnly: true },
   { name: 'Ayurvedic Massage',      desc: 'Save ₹300 vs on-site price', price: 1700 },
   { name: 'Scooter Rental · 4 Days', desc: '26–29 Nov · Per scooter', price: 3100 },
@@ -6549,7 +6549,7 @@ function _rebuildAddonsList(ref, addons) {
 
 const ADDON_CATALOG = [
   { name: 'Arrive Early · 25 Nov',        price: 0, extraDayPrice: true, stayOnly: true },
-  { name: 'Meals · 26–28 Nov',            price: window.__FOOD_PRICE||4000, hasSub: true, stayOnly: true },
+  { name: 'Meals · 26–28 Nov',            price: window.__FOOD_PRICE||4500, hasSub: true, stayOnly: true },
   { name: 'Ayurvedic Massage',            price: 1700, stayOnly: true },
   { name: 'Scooter Rental · 4 Days',      price: 3100, stayOnly: true },
   // Tribal Lunch is a sub-option of Meals — free, day must be chosen
