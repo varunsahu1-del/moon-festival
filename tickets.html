@@ -2079,11 +2079,11 @@
           <button class="see-details-btn" data-venue="dormitory">See Details <span class="arrow">→</span></button>
         </div>
         <ul class="room-list">
-          <li class="room-row" data-max="4" data-base-price="28500" data-extra-day="800" data-room-type="4 Bed Mixed Dorm" data-price-phase1="30800" data-price-phase2="27500">
+          <li class="room-row" data-max="4" data-base-price="28500" data-extra-day="800" data-room-type="4 Bed Female Dorm" data-price-phase1="30800" data-price-phase2="27500">
             <div class="room-top">
             <div class="room-info">
-              <p class="room-type">4 Bed Mixed Dorm</p>
-            <p class="room-note" data-note="{n} {bed} in a 4-bed dorm">1 bed in a 4-bed mixed dorm</p>
+              <p class="room-type">4 Bed Female Dorm</p>
+            <p class="room-note" data-note="{n} {bed} in a 4-bed dorm · women only">1 bed in a 4-bed dorm · women only</p>
             </div>
             <div class="price-wrap"><span class="price-eb-label">Early Bird</span><span class="room-price">₹28,500</span><span class="price-future">₹27,500</span></div>
           </div>
@@ -2467,7 +2467,7 @@
           Who will I share a room with?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Men are roomed with men, and women with women — we do not mix genders in shared rooms. The only exceptions are our two mixed rooms at Bhakti Kutir, the 4-bed mixed room and the 6-bed mixed dorm, where men and women share; both are marked "mixed" when you book. For solo travellers, we put care into matching roommates: we look at city and age so you end up with someone you're likely to connect with, not just a random pairing. If you have a specific request or a friend you'd like to room with, let us know at the time of booking.</div>
+        <div class="faq-answer">Men are roomed with men, and women with women — we do not mix genders in shared rooms. The only exceptions are our two mixed rooms at Bhakti Kutir, the Room for 4 and the 6 Bed Mixed Dorm, where men and women share; both are marked "mixed" when you book. The 4 Bed Female Dorm is for women only. For solo travellers, we put care into matching roommates: we look at city and age so you end up with someone you're likely to connect with, not just a random pairing. If you have a specific request or a friend you'd like to room with, let us know at the time of booking.</div>
       </div>
 
       <div class="faq-item">
@@ -2639,11 +2639,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const TOOLTIP = {
     'Room for 2':  'Price is <strong>per person</strong>. Use <strong>+</strong> to add a 2nd guest — you\'ll be in the same room.',
     'Room for 3':  'Price is <strong>per person</strong>. Use <strong>+</strong> to add up to 2 more guests — everyone gets a bed in the same room.',
-    '4 Bed Mixed Dorm': 'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
+    '4 Bed Female Dorm': 'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
     '6 Bed Dorm':      'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
     'Solo Room':    '<strong>For 1 person only.</strong> Travelling with someone? Choose <strong>Room for 2</strong> and tap <strong>+</strong> to add your partner — you\'ll share the same room.',
   };
-  const PER_PERSON_TYPES = new Set(['Room for 2','Room for 3','4 Bed Mixed Dorm','6 Bed Dorm']);
+  const PER_PERSON_TYPES = new Set(['Room for 2','Room for 3','4 Bed Female Dorm','6 Bed Dorm']);
 
 
 });
@@ -3743,7 +3743,7 @@ function fmtPrice(n) {
       const card = row.closest('.venue-card');
       if (!card) return;
       const venue    = card.dataset.venue;
-      const ROOM_MAP = { 'Room for 3': 'Triple Sharing', 'Room for 2': 'Double Sharing', 'Solo Room': 'Private Room', '4 Bed Mixed Dorm': '4 Bed Mixed Dorm', '6 Bed Dorm': '6 Bed Dorm' };
+      const ROOM_MAP = { 'Room for 3': 'Triple Sharing', 'Room for 2': 'Double Sharing', 'Solo Room': 'Private Room', '4 Bed Female Dorm': '4 Bed Female Dorm', '6 Bed Dorm': '6 Bed Dorm' };
       const roomType = ROOM_MAP[row.dataset.roomType] || row.dataset.roomType;
       if (!venue || !roomType || !prices[venue]?.[roomType]) return;
       const { active, phase4, extraDay } = prices[venue][roomType];

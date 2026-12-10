@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-10 | Bhakti 4-bed dorm is women only: renamed "4 Bed Mixed Dorm" to "4 Bed Female Dorm", server rule female_only, card note and pricing row updated; room-sharing answer now names two mixed rooms (Room for 4, 6 Bed Mixed Dorm) plus the women-only dorm. Prices unchanged | server/inventory.js, server/test-inventory.js, tickets.html, book.html, pricing.html | (this commit) | Yes |
 | 2026-12-10 | "Who will I share a room with?" answer now names the two mixed rooms at Bhakti Kutir (4-bed mixed room, 6-bed mixed dorm) as the exceptions to same-gender rooms | tickets.html | (this commit) | Yes |
 | 2026-12-10 | Festival Only Pass meals set to 1,500 a day (was 1,700) so 3 days = 4,500, matching the stay meals add-on; dashboard figures 4,500 / 3,000 / 1,500 | tickets.html, server/views/dashboard.html | (this commit) | Yes |
 | 2026-12-10 | Meals add-on (6 meals, 26–28 Nov) raised from 4,000 to 4,500 per person: add-on box, FAQ answers on tickets and FAQ pages, server price, dashboard fallbacks. Festival Only Pass meals (1,700/day) unchanged | tickets.html, faq.html, server/inventory.js, server/views/dashboard.html | (this commit) | Yes |

@@ -86,7 +86,7 @@ function cfg(venue, room_type) {
 const BK_DS = cfg('Bhakti Kutir', 'Double Sharing').rooms;   // 2 beds each
 const BK_TR = cfg('Bhakti Kutir', 'Triple Sharing').rooms;   // 3 beds each
 const BK_DORM = 'Bhakti Kutir';
-const DORM = '4 Bed Mixed Dorm';
+const DORM = '4 Bed Female Dorm';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // 1. BHAKTI KUTIR — DOUBLE SHARING (same gender)
@@ -135,15 +135,16 @@ test('Male blocked — sold out',                         false, 'Bhakti Kutir',
 test('Female blocked — sold out',                       false, 'Bhakti Kutir', 'Triple Sharing', [F('A')]);
 
 // ══════════════════════════════════════════════════════════════════════════════
-// 3. BHAKTI KUTIR — 4 BED MIXED DORM (any gender)
+// 3. BHAKTI KUTIR — 4 BED FEMALE DORM (women only)
 // ══════════════════════════════════════════════════════════════════════════════
-section('BK 4 Bed Mixed Dorm — any gender, 4 beds');
+section('BK 4 Bed Female Dorm — women only, 4 beds');
 reset();
-seed(BK_DORM, DORM, ['Male', 'Female']);
-test('Male single allowed (2 beds left)',               true,  BK_DORM, DORM, [M('A')]);
+seed(BK_DORM, DORM, ['Female', 'Female']);
 test('Female single allowed (2 beds left)',             true,  BK_DORM, DORM, [F('A')]);
-test('Mixed pair allowed (2 beds left)',                true,  BK_DORM, DORM, [M('A'), F('B')]);
-seed(BK_DORM, DORM, ['Female', 'Male']);
+test('Female pair allowed (2 beds left)',               true,  BK_DORM, DORM, [F('A'), F('B')]);
+test('Male single blocked — women only',                false, BK_DORM, DORM, [M('A')]);
+test('Mixed pair blocked — women only',                 false, BK_DORM, DORM, [M('A'), F('B')]);
+seed(BK_DORM, DORM, ['Female', 'Female']);
 test('Female single blocked — dorm full',               false, BK_DORM, DORM, [F('A')]);
 
 // ══════════════════════════════════════════════════════════════════════════════
