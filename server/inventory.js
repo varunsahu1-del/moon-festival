@@ -116,7 +116,7 @@ const PRICING = {
     // Same dorm under its current name. Inventory and tickets.html use "4 Bed Mixed Dorm";
     // without this entry the server skipped its price check for the room.
     '4 Bed Mixed Dorm': { earlyBird: 28500, phase2: 29500, phase3: 29900, phase4: 30500, extraDay: 800  },
-    '6 Bed Dorm':     { earlyBird: 26500, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700  },
+    '6 Bed Dorm':     { earlyBird: 26500, phase2: 27500, phase3: 28500, phase4: 29500, extraDay: 700  },
     // 4 sharing room: same prices as the 4 Bed Dorm.
     'Room for 4':     { earlyBird: 28500, phase2: 29500, phase3: 30500, phase4: 31500, extraDay: 900  },
   },
