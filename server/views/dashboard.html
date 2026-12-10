@@ -6583,7 +6583,7 @@ function _showAddonPicker(ref, idx, currentName, onSaveMultiple) {
   const mealsAlreadyBooked = existingGuestAddons.split('|').some(p => p.includes('Meals') || p.includes('6 Meals'));
   const isFestivalOnlyDrawer = _dcVenue === 'Festival Access';
   // For festival passes, derive meals price from pass type
-  const _festivalMealsPrice = _dcRoomType === 'Full Festival Pass' ? 5100 : _dcRoomType === 'Weekend Pass' ? 3400 : 1700;
+  const _festivalMealsPrice = _dcRoomType === 'Full Festival Pass' ? 4500 : _dcRoomType === 'Weekend Pass' ? 3000 : 1500;
   // mealsOnly items: only show when meals is already booked OR being selected now
   const available = ADDON_CATALOG.filter(a => {
     if (a.mealsOnly) return false;

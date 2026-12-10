@@ -3885,7 +3885,7 @@ function fmtPrice(n) {
         </div>
         <div style="flex:1;min-width:0;">
           <p style="font-family:'Open Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(237,212,178,0.85);margin:0 0 0.2rem;" id="fpMealsTitle">Meals</p>
-          <p style="font-family:'Open Sans',sans-serif;font-size:0.68rem;font-weight:300;color:rgba(237,212,178,0.38);margin:0;" id="fpMealsDesc">Brunch &amp; dinner · 26–28 Nov · ₹1,700/day</p>
+          <p style="font-family:'Open Sans',sans-serif;font-size:0.68rem;font-weight:300;color:rgba(237,212,178,0.38);margin:0;" id="fpMealsDesc">Brunch &amp; dinner · 26–28 Nov · ₹1,500/day</p>
         </div>
         <span style="font-family:'Open Sans',sans-serif;font-size:0.82rem;font-weight:300;color:rgba(237,212,178,0.65);flex-shrink:0;" id="fpMealsPrice"></span>
       </div>
@@ -4014,7 +4014,7 @@ function fmtPrice(n) {
   var _fpCardQtys = { fp3: 1, wknd: 1, sdp: 1 };
   var _sdpSelectedDay = null; // single day pass: 'fri', 'sat', or 'sun'
   var DAY_LABELS = { fri: '26 Nov (Fri)', sat: '27 Nov (Sat)', sun: '28 Nov (Sun)' };
-  var MEAL_DAY_PRICE = 1700; // Moon 2027: ₹1,500 + 10%, rounded
+  var MEAL_DAY_PRICE = 1500; // Moon 2027: matches the stay meals add-on (₹4,500 for 3 days)
 
   var _fpCardBasePrices = { fp3: 23100, wknd: 16000, sdp: 8300 };
   var HALFMOON_PRICES   = { fp3: 14500, wknd: 10000, sdp: 5500 };
@@ -4139,7 +4139,7 @@ function fmtPrice(n) {
     if (_halfmoonActive && HALFMOON_PASS_PRICES[passName]) price = HALFMOON_PASS_PRICES[passName];
     var cardKey = passName === 'Full Festival Pass' ? 'fp3' : passName === 'Weekend Pass' ? 'wknd' : 'sdp';
     var qty = _fpCardQtys[cardKey] || 1;
-    var mealsAvail = passName === 'Full Festival Pass' ? 1700 : 0;
+    var mealsAvail = passName === 'Full Festival Pass' ? 1500 : 0;
     openFpModal(passName, price, days || [], qty, mealsAvail);
     if (_halfmoonActive) { _fpCouponCode = 'HALFMOON'; }
   };
@@ -4336,7 +4336,7 @@ function fmtPrice(n) {
     var mDesc = document.getElementById('fpMealsDesc');
     if (mDesc) {
       var dayWord = _fpMealDaysMax === 1 ? '1 day' : _fpMealDaysMax + ' days';
-      mDesc.textContent = 'Brunch & dinner · ' + dayWord + ' · ₹1,700/day';
+      mDesc.textContent = 'Brunch & dinner · ' + dayWord + ' · ₹1,500/day';
     }
     updateMealsDisplay();
     // Reset coupon UI
