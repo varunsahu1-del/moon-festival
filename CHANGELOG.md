@@ -4,6 +4,7 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-10 | Phase 2, 3 and 4 prices set from the Acco 27' sheet (changed: Bhakti Double, Triple, Private, Room for 4, 4 Bed Dorm; Ourem Double). Early Bird and extra-day prices unchanged | server/inventory.js, pricing.html | (this commit) | Yes |
 | 2026-12-10 | Tickets page: stay cards moved to the top; "What is Moon" and the experience photo grid now sit below the stay cards, above the questions | tickets.html | (this commit) | Yes |
 | 2026-12-10 | HALFMOON promo closed fully: poster QR link (#booking-section), ?promo=HALFMOON and /halfmoon show a "Moon Festival 2027 · Loading" page; HALFMOON code no longer changes prices; dashboard card updated | halfmoon.html (new), tickets.html, server/index.js, server/views/dashboard.html | (this commit) | Yes |
 | 2026-12-10 | Ourem Palace room counts: 5 double sharing rooms (10 beds) + 5 private rooms, fixed split (no shared pool); rooms OW-D01–05, OW-P01–05 | server/inventory.js, server/test-inventory.js | (this commit) | Yes |

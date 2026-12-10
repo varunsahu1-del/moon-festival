@@ -109,16 +109,16 @@ const ROOM_LABELS = {
 // food add-on is flat ₹3000/day (brunch + dinner), handled client-side
 const PRICING = {
   'Bhakti Kutir': {
-    'Double Sharing': { earlyBird: 37500, phase2: 38000, phase3: 39600, phase4: 41700, extraDay: 2500 },
-    'Triple Sharing': { earlyBird: 32500, phase2: 32500, phase3: 33600, phase4: 37400, extraDay: 1500 },
-    'Private Room':    { earlyBird: 49500, phase2: 52800, phase3: 53400, phase4: 56100, extraDay: 3000 },
-    '4 Bed Dorm':     { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    'Double Sharing': { earlyBird: 37500, phase2: 39000, phase3: 40500, phase4: 42000, extraDay: 2500 },
+    'Triple Sharing': { earlyBird: 32500, phase2: 34000, phase3: 34500, phase4: 35000, extraDay: 1500 },
+    'Private Room':    { earlyBird: 49500, phase2: 50500, phase3: 51500, phase4: 52500, extraDay: 3000 },
+    '4 Bed Dorm':     { earlyBird: 28500, phase2: 29500, phase3: 29900, phase4: 30500, extraDay: 800  },
     // Same dorm under its current name. Inventory and tickets.html use "4 Bed Mixed Dorm";
     // without this entry the server skipped its price check for the room.
-    '4 Bed Mixed Dorm': { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 800  },
+    '4 Bed Mixed Dorm': { earlyBird: 28500, phase2: 29500, phase3: 29900, phase4: 30500, extraDay: 800  },
     '6 Bed Dorm':     { earlyBird: 26500, phase2: 26400, phase3: 29700, phase4: 31400, extraDay: 700  },
     // 4 sharing room: same prices as the 4 Bed Dorm.
-    'Room for 4':     { earlyBird: 28500, phase2: 28100, phase3: 28100, phase4: 33000, extraDay: 900  },
+    'Room for 4':     { earlyBird: 28500, phase2: 29500, phase3: 30500, phase4: 31500, extraDay: 900  },
   },
   'Marron · Sea View': {
     'Double Sharing': { earlyBird: 54900, phase2: 56500, phase3: 56500, phase4: 59800, extraDay: 4500 },
@@ -135,7 +135,7 @@ const PRICING = {
     'Private Room':   { earlyBird: 90100, phase2: 91700, phase3: 91700, phase4: 95000, extraDay: 12000 },
   },
   'Ourem Palace': {
-    'Double Sharing': { earlyBird: 46000, phase2: 44000, phase3: 44600, phase4: 47900, extraDay: 3500 },
+    'Double Sharing': { earlyBird: 46000, phase2: 47500, phase3: 49000, phase4: 51500, extraDay: 3500 },
     'Triple Sharing': { earlyBird: 39600, phase2: 41300, phase3: 42900, phase4: 44600, extraDay: 2100 },
     'Private Room':   { earlyBird: 58500, phase2: 60500, phase3: 62200, phase4: 65500, extraDay: 6000 },
   },
