@@ -155,7 +155,7 @@
   // Fire Meta Pixel Purchase event (skip Razorpay — already fired in book.html with correct fee-inclusive amount)
   const pixelFired = params.get('pixel_fired') === '1';
   if (window.fbq && amount > 0 && !pixelFired) {
-    fbq('track', 'Purchase', { value: amount, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [ref] });
+    fbq('track', 'Purchase', { value: amount, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [ref] }, { eventID: 'purchase-' + ref });
   }
 
   const icon  = document.getElementById('confIcon');

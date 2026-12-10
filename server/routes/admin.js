@@ -8,7 +8,7 @@ const { sendConfirmation, sendQuote } = require('../email');
 const { computeBreakdown } = require('../breakdown');
 
 const { readSettings, writeSettings, resolvePhase } = require('../settings');
-const { sendCapiPurchase } = require('../capi');
+const { reportPurchase } = require('../capi');
 
 const AREA_TO_CITY = {
   thane:"Mumbai",kalyan:"Mumbai",dombivli:"Mumbai","mira road":"Mumbai",vasai:"Mumbai",virar:"Mumbai",
@@ -823,23 +823,8 @@ router.put('/api/bookings/:ref', requireAdmin, (req, res) => {
   db.prepare(`UPDATE bookings SET total_price=?, status=?, room_number=?, addons=?, referral_source=?${nowPaid ? ", paid_at=CURRENT_TIMESTAMP" : ""} WHERE booking_ref=?`)
     .run(finalPrice, finalStatus, finalRoom || null, addonsToSave, finalReferral, req.params.ref);
 
-  // Fire Meta CAPI Purchase event when admin marks a booking as paid
-  if (nowPaid) {
-    try {
-      const bk = db.prepare('SELECT venue, room_type, total_price FROM bookings WHERE booking_ref=?').get(req.params.ref);
-      const guest1 = db.prepare('SELECT email, whatsapp FROM guests WHERE booking_id=(SELECT id FROM bookings WHERE booking_ref=?) AND guest_number=1').get(req.params.ref);
-      const amountStr = bk?.total_price || total_price || '0';
-      const amountINR = Math.round(parseFloat(String(amountStr).replace(/[^\d.]/g, '')) || 0);
-      sendCapiPurchase({
-        bookingRef: req.params.ref,
-        amountINR,
-        venue: bk?.venue || '',
-        roomType: bk?.room_type || '',
-        email: guest1?.email || '',
-        phone: guest1?.whatsapp || '',
-      });
-    } catch (e) { console.error('[capi] error preparing event:', e.message); }
-  }
+  // Report the purchase to Meta when admin marks a booking as paid (sent once per booking)
+  if (nowPaid) reportPurchase(db, req.params.ref);
 
   // Log what actually changed (stored value before → after)
   {
@@ -1282,6 +1267,7 @@ router.get('/confirm/:ref/:token', async (req, res) => {
       <a href="/admin" style="color:#C47D52;">Open Dashboard</a></body></html>`);
   }
   db.prepare("UPDATE bookings SET status='paid', paid_at=CURRENT_TIMESTAMP WHERE booking_ref=?").run(req.params.ref);
+  reportPurchase(db, req.params.ref);
   const updatedBooking = db.prepare('SELECT * FROM bookings WHERE booking_ref=?').get(req.params.ref);
   const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);
   try {
@@ -1304,6 +1290,7 @@ router.post('/api/bookings/:ref/confirm-upi', requireAdmin, async (req, res) => 
 
     db.prepare("UPDATE bookings SET status='paid', paid_at=CURRENT_TIMESTAMP WHERE booking_ref=?")
       .run(req.params.ref);
+    reportPurchase(db, req.params.ref);
 
     const updatedBooking = db.prepare('SELECT * FROM bookings WHERE booking_ref=?').get(req.params.ref);
     const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);

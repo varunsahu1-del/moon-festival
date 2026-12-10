@@ -73,6 +73,10 @@ if (!existingBookingCols.includes('addons_collected_at')) db.exec("ALTER TABLE b
 if (!existingBookingCols.includes('no_gst')) db.exec("ALTER TABLE bookings ADD COLUMN no_gst INTEGER DEFAULT 0");
 // Payments a guest made directly to a property (not to Moon). JSON list, display only.
 if (!existingBookingCols.includes('direct_payments')) db.exec("ALTER TABLE bookings ADD COLUMN direct_payments TEXT");
+// Meta ad attribution: pixel cookies + browser details captured when the booking is made, and when the Purchase was reported.
+for (const col of ['meta_fbp', 'meta_fbc', 'meta_ip', 'meta_ua', 'meta_capi_sent_at']) {
+  if (!existingBookingCols.includes(col)) db.exec(`ALTER TABLE bookings ADD COLUMN ${col} TEXT`);
+}
 if (!existingBookingCols.includes('addon_link_items')) db.exec("ALTER TABLE bookings ADD COLUMN addon_link_items TEXT");
 if (!existingBookingCols.includes('addons_paid_items')) db.exec("ALTER TABLE bookings ADD COLUMN addons_paid_items TEXT");
 if (!existingBookingCols.includes('deleted_at')) db.exec("ALTER TABLE bookings ADD COLUMN deleted_at TEXT");

@@ -10,6 +10,7 @@ const { sendConfirmation, sendFailedPaymentAlert, sendUpiAlert, sendUpiPendingGu
 const { checkAvailability, autoAssignRoom, PRICING, bhaktiPairBlockReason } = require('../inventory');
 
 const { resolvePhase } = require('../settings');
+const { reportPurchase, attributionFromRequest } = require('../capi');
 const { quoteMoonFam } = require('../moonfam');
 
 // Ensure days_selected column exists (safe to run every startup)
@@ -271,6 +272,11 @@ router.post('/create', async (req, res) => {
     if (payment_link_url) {
       db.prepare('UPDATE bookings SET payment_link_url=? WHERE booking_ref=?').run(payment_link_url, booking_ref);
     }
+    // Keep the Meta pixel's cookies with the booking so a later payment can be tied back to the ad.
+    try {
+      const at = attributionFromRequest(req);
+      db.prepare('UPDATE bookings SET meta_fbp=?, meta_fbc=?, meta_ip=?, meta_ua=? WHERE booking_ref=?').run(at.fbp, at.fbc, at.ip, at.ua, booking_ref);
+    } catch (e) { console.error('[capi] could not store attribution:', e.message); }
     if (validatedPromoCode) {
       db.prepare('UPDATE promo_codes SET used_count=used_count+1 WHERE code=? COLLATE NOCASE').run(validatedPromoCode);
     }
@@ -323,6 +329,7 @@ router.post('/verify', async (req, res) => {
 
     const booking = db.prepare('SELECT * FROM bookings WHERE razorpay_order_id=?').get(razorpay_order_id);
     const guests  = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);
+    reportPurchase(db, booking.booking_ref);
 
     try {
       await sendConfirmation({ booking, guests });
@@ -348,6 +355,7 @@ router.post('/confirm-free', (req, res, next) => {
     if (!booking) return res.status(404).json({ error: 'Booking not found' });
 
     db.prepare("UPDATE bookings SET status='paid', paid_at=CURRENT_TIMESTAMP WHERE booking_ref=?").run(booking_ref);
+    reportPurchase(db, booking_ref);
 
     const updatedBooking = db.prepare('SELECT * FROM bookings WHERE booking_ref=?').get(booking_ref);
     const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);
@@ -389,6 +397,7 @@ router.post('/paylink-webhook', express.raw({ type: 'application/json' }), async
           db.prepare(`UPDATE bookings SET status='paid', razorpay_payment_id=?, payment_method='razorpay', paid_at=CURRENT_TIMESTAMP WHERE id=?`)
             .run(pay.id, booking.id);
           db.prepare("INSERT INTO booking_log (booking_ref, type, note) VALUES (?, 'edit', 'Marked paid via payment.captured webhook')").run(booking.booking_ref);
+          reportPurchase(db, booking.booking_ref);
           const updatedBooking = db.prepare('SELECT * FROM bookings WHERE id=?').get(booking.id);
           const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);
           if (!booking.email_sent) {
@@ -489,6 +498,7 @@ router.post('/paylink-webhook', express.raw({ type: 'application/json' }), async
         booking.booking_ref, 'edit', `Split Part 2 received — booking fully paid (${payment_id || 'unknown ID'})`
       );
       console.log('[paylink-webhook] split part 2 paid, fully confirmed:', booking.booking_ref);
+      reportPurchase(db, booking.booking_ref);
       const updatedBooking = db.prepare('SELECT * FROM bookings WHERE id=?').get(booking.id);
       const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);
       try {
@@ -503,6 +513,7 @@ router.post('/paylink-webhook', express.raw({ type: 'application/json' }), async
 
     db.prepare(`UPDATE bookings SET status='paid', razorpay_payment_id=?, paid_at=CURRENT_TIMESTAMP WHERE id=?`)
       .run(payment_id, booking.id);
+    reportPurchase(db, booking.booking_ref);
 
     const updatedBooking = db.prepare('SELECT * FROM bookings WHERE id=?').get(booking.id);
     const guests = db.prepare('SELECT * FROM guests WHERE booking_id=? ORDER BY guest_number').all(booking.id);

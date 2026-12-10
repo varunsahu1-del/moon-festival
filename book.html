@@ -1777,7 +1777,7 @@ async function launchRazorpay() {
       } catch (_) {}
       _clearPendingBooking();
       const _rpTotal = _payState ? Math.round(_payState.totalWithGst) : 0;
-      if (window.fbq && _rpTotal > 0) fbq('track', 'Purchase', { value: _rpTotal, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [bookingData.booking_ref] });
+      if (window.fbq && _rpTotal > 0) fbq('track', 'Purchase', { value: _rpTotal, currency: 'INR', content_name: 'Moon Festival 2027 Booking', content_ids: [bookingData.booking_ref] }, { eventID: 'purchase-' + bookingData.booking_ref });
       window.location.href = 'booking-confirmed.html?ref=' + bookingData.booking_ref + '&method=razorpay&amount=' + _rpTotal + '&pixel_fired=1';
     },
     modal: { ondismiss: function() { document.getElementById('payOverlay').classList.add('open'); } },
