@@ -4,6 +4,9 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-10 | Tickets page: stay cards moved to the top; "What is Moon" and the experience photo grid now sit below the stay cards, above the questions | tickets.html | (this commit) | Yes |
+| 2026-12-10 | HALFMOON promo closed fully: poster QR link (#booking-section), ?promo=HALFMOON and /halfmoon show a "Moon Festival 2027 · Loading" page; HALFMOON code no longer changes prices; dashboard card updated | halfmoon.html (new), tickets.html, server/index.js, server/views/dashboard.html | (this commit) | Yes |
+| 2026-12-10 | Ourem Palace room counts: 5 double sharing rooms (10 beds) + 5 private rooms, fixed split (no shared pool); rooms OW-D01–05, OW-P01–05 | server/inventory.js, server/test-inventory.js | (this commit) | Yes |
 | 2026-12-09 | Tickets page: "Two Ways to Join Moon" section hidden (heading, intro sentence and the two cards Stay + Festival Pass / Festival Only Pass) | tickets.html | (this commit) | Yes |
 | 2026-12-09 | Tickets page: Festival Only Pass tab hidden in the tab bar; line "Single workshop, day passes, gigs and ecstatic tickets available at the gate" removed | tickets.html | (this commit) | Yes |
 | 2026-12-09 | Early check-in (25 Nov) add-on opened for all La Rocha rooms (was Upper Sea View Private only) | tickets.html | (this commit) | Yes |

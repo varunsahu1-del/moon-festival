@@ -10,7 +10,7 @@
  *  - Same-gender rooms: a partial booking (fewer guests than beds) may only join a room
  *    holding the same gender. A full-room booking (guests >= beds) takes a whole room.
  *  - Mixed-gender dorm rooms accept any gender.
- *  - Combined venues (Destiny, Teraria, Ourem Palace): private and double-sharing bookings
+ *  - Combined venues (Destiny, Teraria): private and double-sharing bookings
  *    draw from one pool of physical rooms. A private booking takes one free room.
  *  - Pending bookings hold beds just like paid ones.
  */
@@ -183,23 +183,23 @@ test('Mixed couple blocked — pool full',                false, 'Destiny', 'Dou
 test('Private blocked — pool full',                     false, 'Destiny', 'Private Room',   [F('A')]);
 
 // ══════════════════════════════════════════════════════════════════════════════
-// 5. OUREM PALACE — 9 rooms in one pool (5 private + 4 double)
-// ══════════════════════════════════════════════════════════════════════════════
-const OUREM_POOL = 9;
-section(`Ourem Palace — ${OUREM_POOL} rooms, privates fill the pool`);
+// 5. OUREM PALACE — fixed split: 5 double rooms (10 beds) + 5 private rooms, no shared pool
+// ════════════════════════════════════════════════════════════════════════════
+section('Ourem Palace — 5 private rooms');
 reset();
-for (let i = 0; i < OUREM_POOL - 1; i++) seed('Ourem Palace', 'Private Room', ['Male']);
-test('Last room as private allowed',                    true,  'Ourem Palace', 'Private Room',   [M('A')]);
+for (let i = 0; i < 4; i++) seed('Ourem Palace', 'Private Room', ['Male']);
+test('5th private allowed',                             true,  'Ourem Palace', 'Private Room',   [M('A')]);
 seed('Ourem Palace', 'Private Room', ['Male']);
-test('Private blocked — pool full',                     false, 'Ourem Palace', 'Private Room',   [M('A')]);
-test('Double blocked — pool full',                      false, 'Ourem Palace', 'Double Sharing', [M('A')]);
+test('6th private blocked',                             false, 'Ourem Palace', 'Private Room',   [M('A')]);
+test('Double still open when privates are full',        true,  'Ourem Palace', 'Double Sharing', [M('A')]);
 
-section('Ourem Palace — 5 privates and 4 full female doubles');
+section('Ourem Palace — 5 double rooms');
 reset();
-for (let i = 0; i < 5; i++) seed('Ourem Palace', 'Private Room', ['Female']);
 for (let i = 0; i < 4; i++) seed('Ourem Palace', 'Double Sharing', ['Female', 'Female']);
-test('Male double blocked — all rooms taken',           false, 'Ourem Palace', 'Double Sharing', [M('A')]);
-test('Female double blocked — all rooms taken',         false, 'Ourem Palace', 'Double Sharing', [F('A')]);
+test('5th couple room allowed',                         true,  'Ourem Palace', 'Double Sharing', [M('A'), F('B')]);
+seed('Ourem Palace', 'Double Sharing', ['Female', 'Female']);
+test('Double blocked — all 10 beds taken',              false, 'Ourem Palace', 'Double Sharing', [F('A')]);
+test('Private still open when doubles are full',        true,  'Ourem Palace', 'Private Room',   [M('A')]);
 
 // ══════════════════════════════════════════════════════════════════════════════
 // 6. TERARIA — 5 rooms in one pool

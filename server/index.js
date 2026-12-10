@@ -57,6 +57,8 @@ app.use('/img', require('./routes/images'));
 const { seasonOpen } = require('./settings');
 // The old stay page is retired: stays are chosen on the tickets page.
 app.get(['/stay', '/stay.html'], (req, res) => res.redirect(302, '/tickets'));
+// HALFMOON promo is closed: its links show the Moon 2027 loading page (halfmoon.html) instead of tickets.
+app.get(['/tickets', '/tickets.html'], (req, res, next) => String(req.query.promo || '').toUpperCase() === 'HALFMOON' ? res.redirect(302, '/halfmoon') : next());
 const SEASON_CLOSED_PAGES = ['tickets', 'book', 'pricing', 'accommodations', 'venue', 'festival-pass'];
 app.get(SEASON_CLOSED_PAGES.flatMap(p => [`/${p}`, `/${p}.html`]), (req, res, next) => seasonOpen() ? next() : res.redirect(302, '/'));
 // Moon Fam page still shows the 2026 line-up: keep it closed until the 2027 line-up is in.

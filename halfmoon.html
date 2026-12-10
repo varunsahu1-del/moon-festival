@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="Favicons/Yellow Transparency.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Moon Festival 2027 — Loading</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root { --ink: #191406; }
+    body { margin: 0; background: var(--ink); }
+    .hm-hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: var(--ink); }
+    .hm-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+    .hm-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(25,20,6,0.7) 0%, rgba(25,20,6,0.35) 60%, rgba(25,20,6,0.85) 100%); }
+    .hm-inner { position: relative; z-index: 1; max-width: 640px; padding: 3rem 16px; }
+    .hm-inner p, .hm-inner h1 { text-shadow: 0 1px 12px rgba(25,20,6,0.9); }
+    .hm-title { font-family: 'Josefin Sans', sans-serif; font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #EDD4B2; line-height: 1.15; margin: 0 0 1.2rem; }
+    .hm-loading { font-family: 'Josefin Sans', sans-serif; font-size: clamp(0.8rem, 1.3vw, 0.95rem); font-weight: 300; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(237,212,178,0.85); margin: 0 0 1.8rem; }
+    .hm-rule { width: 6rem; height: 0.5px; background: rgba(237,212,178,0.3); margin: 0 auto 1.8rem; }
+    .hm-dates { font-family: 'Josefin Sans', sans-serif; font-size: clamp(0.95rem, 1.6vw, 1.15rem); font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #EDD4B2; margin: 0 0 0.4rem; }
+    .hm-place { font-family: 'Josefin Sans', sans-serif; font-size: clamp(0.65rem, 1vw, 0.78rem); font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(237,212,178,0.75); margin: 0; }
+  </style>
+</head>
+<body>
+<section class="hm-hero">
+  <img src="Home Page Images/1.jpg" alt="Moon Festival in South Goa" />
+  <div class="hm-inner">
+    <h1 class="hm-title">Moon Festival 2027</h1>
+    <p class="hm-loading">Loading</p>
+    <div class="hm-rule"></div>
+    <p class="hm-dates">26.27.28 Nov 2027</p>
+    <p class="hm-place">South Goa</p>
+  </div>
+</section>
+</body>
+</html>
