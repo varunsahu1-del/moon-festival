@@ -2092,7 +2092,7 @@
             <button class="btn-book">Book</button>
           </div>
           </li>
-          <li class="room-row" data-max="6" data-base-price="26500" data-extra-day="700" data-room-type="6 Bed Dorm" data-price-phase1="29200" data-price-phase2="26400">
+          <li class="room-row" data-max="6" data-base-price="26500" data-extra-day="700" data-room-type="6 Bed Mixed Dorm" data-price-phase1="29200" data-price-phase2="26400">
             <div class="room-top">
             <div class="room-info">
               <p class="room-type">6 Bed Mixed Dorm</p>
@@ -2640,10 +2640,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'Room for 2':  'Price is <strong>per person</strong>. Use <strong>+</strong> to add a 2nd guest — you\'ll be in the same room.',
     'Room for 3':  'Price is <strong>per person</strong>. Use <strong>+</strong> to add up to 2 more guests — everyone gets a bed in the same room.',
     '4 Bed Female Dorm': 'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
-    '6 Bed Dorm':      'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
+    '6 Bed Mixed Dorm': 'Price is <strong>per person</strong>. Use <strong>+</strong> to add guests — everyone gets their own bed in the same dorm.',
     'Solo Room':    '<strong>For 1 person only.</strong> Travelling with someone? Choose <strong>Room for 2</strong> and tap <strong>+</strong> to add your partner — you\'ll share the same room.',
   };
-  const PER_PERSON_TYPES = new Set(['Room for 2','Room for 3','4 Bed Female Dorm','6 Bed Dorm']);
+  const PER_PERSON_TYPES = new Set(['Room for 2','Room for 3','4 Bed Female Dorm','6 Bed Mixed Dorm']);
 
 
 });
@@ -3133,7 +3133,7 @@ document.addEventListener('keydown', e => {
 
     // Map display names → server room_type names
     const DISPLAY_TO_SERVER = { 'Room for 2': 'Double Sharing', 'Room for 3': 'Triple Sharing', 'Solo Room': 'Private Room',
-      '6 Bed Mixed Dorm': '6 Bed Dorm' };
+      '6 Bed Mixed Dorm': '6 Bed Mixed Dorm' };
     const ROOM_ALIASES = {};
     document.querySelectorAll('.venue-card').forEach(card => {
       const v = card.dataset.venue;
@@ -3743,7 +3743,7 @@ function fmtPrice(n) {
       const card = row.closest('.venue-card');
       if (!card) return;
       const venue    = card.dataset.venue;
-      const ROOM_MAP = { 'Room for 3': 'Triple Sharing', 'Room for 2': 'Double Sharing', 'Solo Room': 'Private Room', '4 Bed Female Dorm': '4 Bed Female Dorm', '6 Bed Dorm': '6 Bed Dorm' };
+      const ROOM_MAP = { 'Room for 3': 'Triple Sharing', 'Room for 2': 'Double Sharing', 'Solo Room': 'Private Room', '4 Bed Female Dorm': '4 Bed Female Dorm', '6 Bed Mixed Dorm': '6 Bed Mixed Dorm' };
       const roomType = ROOM_MAP[row.dataset.roomType] || row.dataset.roomType;
       if (!venue || !roomType || !prices[venue]?.[roomType]) return;
       const { active, phase4, extraDay } = prices[venue][roomType];

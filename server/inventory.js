@@ -14,7 +14,7 @@ const INVENTORY = [
   // Was 3 rooms; the third was converted into the 'Room for 4' below (2026-11-15).
   { venue: 'Bhakti Kutir', room_type: 'Private Room',   unit: 'rooms', capacity: 2,  rooms: 2,  room_size: 1, gender_rule: 'any',         label: '2 rooms' },
   { venue: 'Bhakti Kutir', room_type: '4 Bed Female Dorm', unit: 'beds',  capacity: 4,  rooms: 1,  room_size: 4, gender_rule: 'female_only', label: '4 beds' },
-  { venue: 'Bhakti Kutir', room_type: '6 Bed Dorm',     unit: 'beds',  capacity: 6,  rooms: 1,  room_size: 6, gender_rule: 'any',         label: '6 beds' },
+  { venue: 'Bhakti Kutir', room_type: '6 Bed Mixed Dorm', unit: 'beds',  capacity: 6,  rooms: 1,  room_size: 6, gender_rule: 'any',         label: '6 beds' },
   // 4 sharing room (one room, 4 single beds, mixed). Shown on its own card in tickets.html.
   { venue: 'Bhakti Kutir', room_type: 'Room for 4',     unit: 'beds',  capacity: 4,  rooms: 1,  room_size: 4, gender_rule: 'any',         label: '4 beds' },
   // Destiny (combined pool of 5 rooms)
@@ -86,7 +86,7 @@ const ROOM_LABELS = {
     'Triple Sharing': ['BK-T01','BK-T02','BK-T03','BK-T04','BK-T05','BK-T06'],
     'Private Room':    ['BK-S01','BK-S03'],
     '4 Bed Female Dorm': ['DORM-F4'],
-    '6 Bed Dorm':     ['DORM-M6'],
+    '6 Bed Mixed Dorm': ['DORM-M6'],
     'Room for 4':     ['BK-Q01'],
   },
   'La Rocha · Sea View': {
@@ -116,7 +116,7 @@ const PRICING = {
     // Same dorm under its current name (women only). Inventory and tickets.html use "4 Bed Female Dorm";
     // without this entry the server skipped its price check for the room.
     '4 Bed Female Dorm': { earlyBird: 28500, phase2: 29500, phase3: 29900, phase4: 30500, extraDay: 800  },
-    '6 Bed Dorm':     { earlyBird: 26500, phase2: 27500, phase3: 28500, phase4: 29500, extraDay: 700  },
+    '6 Bed Mixed Dorm': { earlyBird: 26500, phase2: 27500, phase3: 28500, phase4: 29500, extraDay: 700  },
     // 4 sharing room: same prices as the 4 Bed Dorm.
     'Room for 4':     { earlyBird: 28500, phase2: 29500, phase3: 30500, phase4: 31500, extraDay: 900  },
   },
