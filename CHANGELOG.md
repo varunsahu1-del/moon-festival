@@ -4,6 +4,8 @@ One line per change, newest first. Add a line after every deploy, and for anythi
 
 | Date (IST) | Asked for | Files changed | Version | Live? |
 |---|---|---|---|---|
+| 2026-12-12 | About page hero date changed from "27 · 28 · 29 Nov'26" to "26 · 27 · 28 Nov'27" | about.html | (this commit) | Yes |
+| 2026-12-12 | Home page hero headline changed from "5 Years of Moon" to "6 Years of Moon" | index.html | (this commit) | Yes |
 | 2026-12-10 | Pricing page: Room for 4 note now reads "4 beds in one room · mixed" | pricing.html | (this commit) | Yes |
 | 2026-12-10 | 6 Bed Mixed Dorm room note keeps "· mixed" after the page loads and when guests are added | tickets.html | (this commit) | Yes |
 | 2026-12-10 | Bhakti "6 Bed Dorm" renamed "6 Bed Mixed Dorm" everywhere the site uses it (server room list, room label, price entry, tickets page, booking page, pricing page). Prices and rules unchanged | server/inventory.js, tickets.html, book.html, pricing.html | (this commit) | Yes |
